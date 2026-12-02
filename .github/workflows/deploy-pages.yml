@@ -1,0 +1,47 @@
+name: Deploy preview to GitHub Pages
+
+# PREVIA INTERNA: feed de exemplo (mock), sem PUBLIC_ENV=production, entao o build sai com
+# noindex e robots.txt "Disallow: /". Nao e o site final. O go-live (dominio proprio,
+# Cloudflare Pages, feed real) e feito so pelo Cristiano.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_SITE_URL: https://sarmyento.github.io/flavio-braga-preview
+      PUBLIC_BASE_PATH: /flavio-braga-preview/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site (previa, noindex)
+        run: npm run build
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true

@@ -1,0 +1,46 @@
+---
+import { withBase } from '../../lib/url';
+
+interface Props {
+  title: string;
+  text?: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const { title, text, label, href, external = true } = Astro.props;
+---
+
+<section class="cta on-dark section">
+  <div class="container cta__inner reveal">
+    <span class="filete" aria-hidden="true"></span>
+    <h2>{title}</h2>
+    {text && <p class="cta__text">{text}</p>}
+    <a
+      class="btn btn-gold"
+      href={withBase(href)}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      {label}
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    max-width: 1200px;
+  }
+
+  .cta h2 {
+    max-width: 22ch;
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+  }
+
+  .cta__text {
+    max-width: 52ch;
+    font-size: 1.125rem;
+    margin-bottom: var(--space-4);
+  }
+</style>

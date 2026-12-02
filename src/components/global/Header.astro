@@ -1,0 +1,233 @@
+---
+import { withBase, stripBase } from '../../lib/url';
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-flavio-braga.png';
+import { site } from '../../config/site';
+import { nav } from '../../config/nav';
+
+const current = stripBase(Astro.url.pathname);
+const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
+const waUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
+---
+
+<header class="header" data-menu="closed">
+  <div class="container header__inner">
+    <a class="logo" href={withBase('/')}>
+      {/* Logo original do cliente: so em fundo claro (brand.json). Multiply remove o branco do JPG sobre o Linho. */}
+      <Image src={logo} alt={site.name} width={176} densities={[1, 2]} format="webp" loading="eager" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+
+    <nav class="nav-wrap" id="menu-principal" aria-label="Principal">
+      <ul class="nav">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn-primary header__cta" href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const label = header?.querySelector<HTMLElement>('.menu-toggle__label');
+  const wide = window.matchMedia('(min-width: 900px)');
+
+  function setOpen(open: boolean, returnFocus = false) {
+    if (!header || !toggle || !label) return;
+    header.dataset.menu = open ? 'open' : 'closed';
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Fechar' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) header.querySelector<HTMLAnchorElement>('.nav a')?.focus();
+    if (!open && returnFocus) toggle.focus();
+  }
+
+  toggle?.addEventListener('click', () => setOpen(header?.dataset.menu !== 'open'));
+  header?.querySelectorAll('.nav a, .header__cta').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header?.dataset.menu === 'open') setOpen(false, true);
+  });
+  wide.addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    isolation: isolate;
+    background: var(--linho);
+    border-bottom: 1px solid transparent;
+  }
+
+  /* Divisor aparece ao rolar, sem mudar a altura (nao gera deslocamento de layout) */
+  @supports (animation-timeline: scroll()) {
+    .header {
+      animation: header-border linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+
+    @keyframes header-border {
+      to {
+        border-bottom-color: var(--hortensia-claro);
+      }
+    }
+  }
+
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    min-height: 80px;
+    padding-block: var(--space-1);
+  }
+
+  /* Sem position/z-index aqui: o mix-blend-mode da imagem precisa enxergar o fundo Linho do header */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .logo :global(img) {
+    width: 148px;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+
+  @media (min-width: 900px) {
+    .logo :global(img) {
+      width: 176px;
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 1rem;
+    background: transparent;
+    color: var(--marinho);
+    border: 1.5px solid var(--marinho);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .nav-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    width: 100%;
+    padding-bottom: var(--space-2);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--marinho);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--motion-fast) var(--ease);
+  }
+
+  .nav a:hover {
+    border-bottom-color: var(--dourado);
+  }
+
+  .nav a[aria-current='page'] {
+    border-bottom-color: var(--marinho);
+    font-weight: 600;
+  }
+
+  .header__cta {
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+  }
+
+  /* Sem JavaScript o menu fica sempre visivel; com JavaScript vira tela cheia no celular */
+  :global(html.js) .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :global(html.js) .nav-wrap {
+    display: none;
+  }
+
+  :global(html.js) .header[data-menu='open'] .nav-wrap {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* abaixo da logo e do botao, acima do fundo do header */
+    padding: 112px 1.5rem 2rem;
+    background: var(--linho);
+    overflow-y: auto;
+  }
+
+  :global(html.js) .header[data-menu='open'] .nav {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  :global(html.js) .header[data-menu='open'] .nav a {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 500;
+    min-height: 56px;
+  }
+
+  @media (min-width: 900px) {
+    :global(html.js) .menu-toggle {
+      display: none;
+    }
+
+    :global(html.js) .nav-wrap,
+    .nav-wrap {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: auto;
+      gap: var(--space-4);
+      padding-bottom: 0;
+    }
+
+    .nav {
+      gap: 0 var(--space-3);
+    }
+  }
+</style>

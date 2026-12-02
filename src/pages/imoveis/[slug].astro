@@ -1,0 +1,257 @@
+---
+import { withBase } from '../../lib/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingGallery from '../../components/listings/ListingGallery.astro';
+import ListingsGrid from '../../components/listings/ListingsGrid.astro';
+import { site } from '../../config/site';
+import { whatsappMessages, whatsappUrl } from '../../lib/whatsapp';
+import {
+  descriptionParagraphs,
+  getFeedMeta,
+  getListings,
+  getRelatedListings,
+  listingFacts,
+  listingLocation,
+  listingSeoTitle,
+  metaDescription,
+} from '../../lib/listings';
+import { listingJsonLd } from '../../lib/seo';
+import type { Listing } from '../../lib/listings';
+
+export function getStaticPaths() {
+  return getListings().map((listing) => ({ params: { slug: listing.slug }, props: { listing } }));
+}
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Detalhe". Rua e mapa nao sao exibidos (discricao).
+const { listing } = Astro.props as { listing: Listing };
+const { isMock } = getFeedMeta();
+const related = getRelatedListings(listing, 3);
+const paragraphs = descriptionParagraphs(listing);
+const wa = whatsappUrl(whatsappMessages.imovel(listing.id, listing.title));
+const root = (Astro.site ?? new URL(site.domain)).href.replace(/\/$/, '');
+
+const ficha = [
+  ['Tipo', listing.type],
+  ['Bairro', listing.neighborhood],
+  ['Cidade', listing.city],
+  ['Quartos', listing.bedrooms ? String(listing.bedrooms) : ''],
+  ['Suítes', listing.suites ? String(listing.suites) : ''],
+  ['Área', listing.area ? `${listing.area} m²` : ''],
+  ['Vagas', listing.parking ? String(listing.parking) : ''],
+  ['Código', listing.id],
+].filter(([, value]) => value);
+---
+
+<BaseLayout
+  title={listingSeoTitle(listing)}
+  description={metaDescription(listing)}
+  crumbs={[
+    { name: 'Imóveis', path: '/imoveis' },
+    { name: listing.title, path: `/imoveis/${listing.slug}` },
+  ]}
+  jsonLd={[listingJsonLd(listing, root)]}
+>
+  <section class="section detail">
+    <div class="container">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href={withBase('/imoveis')}>Imóveis</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{listing.title}</span>
+      </nav>
+
+      <header class="detail__head">
+        <p class="eyebrow">{listingLocation(listing)}</p>
+        <h1>{listing.title}</h1>
+        <p class="detail__price">{listing.price}</p>
+        {isMock && <p class="detail__mock">Dados de exemplo</p>}
+      </header>
+
+      <div class="detail__grid">
+        <div>
+          <ListingGallery images={listing.images} alt={`${listing.title}, ${listingLocation(listing)}`} />
+          <div class="detail__text">
+            {paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+
+        <aside class="detail__side" aria-label="Ficha do imóvel">
+          <span class="filete" aria-hidden="true"></span>
+          <h2>Ficha do imóvel</h2>
+          <dl class="ficha">
+            {
+              ficha.map(([term, value]) => (
+                <div>
+                  <dt>{term}</dt>
+                  <dd class={term === 'Código' || term === 'Área' ? 'mono' : undefined}>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          {
+            listing.features.length > 0 && (
+              <ul class="chips" aria-label="Características">
+                {listing.features.map((f) => <li>{f}</li>)}
+              </ul>
+            )
+          }
+          <a class="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar sobre este imóvel</a>
+          <p class="detail__reply">A conversa segue pelo WhatsApp.</p>
+          <p class="detail__note">
+            {site.name} · <span class="mono">{site.creci}</span>. Informações sujeitas a confirmação.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section related">
+        <div class="container">
+          <h2>Veja também</h2>
+          <ListingsGrid listings={related} mock={isMock} />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .detail {
+    padding-top: var(--space-4);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-small);
+    color: var(--ardosia);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--marinho);
+  }
+
+  .detail__head h1 {
+    max-width: 24ch;
+    margin-bottom: var(--space-1);
+  }
+
+  .detail__price {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .detail__mock {
+    display: inline-block;
+    margin: 0 0 var(--space-3);
+    padding: 2px 8px;
+    background: var(--marinho);
+    color: var(--linho);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .detail__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .detail__text {
+    margin-top: var(--space-4);
+  }
+
+  .detail__text p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .detail__side {
+    padding: var(--space-4);
+    background: var(--nevoa);
+    border: 1px solid var(--hortensia-claro);
+  }
+
+  .detail__side h2 {
+    font-size: 1.5rem;
+  }
+
+  .ficha {
+    margin: var(--space-3) 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .ficha div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--hortensia-claro);
+  }
+
+  .ficha dt {
+    color: var(--ardosia);
+  }
+
+  .ficha dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .chips {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .chips li {
+    padding: 4px 10px;
+    background: var(--branco);
+    border: 1px solid var(--hortensia-claro);
+    font-size: var(--text-small);
+  }
+
+  .detail__reply {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-small);
+    color: var(--ardosia);
+  }
+
+  .detail__note {
+    margin: var(--space-3) 0 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--hortensia-claro);
+    font-size: 0.8125rem;
+    color: var(--ardosia);
+  }
+
+  .related {
+    background: var(--nevoa);
+  }
+
+  .related h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .detail__grid {
+      grid-template-columns: 1.5fr 1fr;
+      gap: calc(var(--space-base) * 8);
+    }
+  }
+</style>

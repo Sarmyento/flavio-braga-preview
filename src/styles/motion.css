@@ -1,0 +1,55 @@
+/* Movimento discreto (design-system/MASTER.md, secao 5).
+   So opacidade e deslocamento de 12 px, uma vez por elemento. Nada no hero nem no LCP. */
+
+/* Sem JavaScript (sem a classe .js) o conteudo fica sempre visivel */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--motion-base) var(--ease),
+    transform var(--motion-base) var(--ease);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* O que ja estava na primeira tela ao carregar aparece direto, sem animar (protege o LCP) */
+html.js .reveal.reveal--now {
+  transition: none;
+}
+
+/* Transicao entre paginas: View Transitions nativas (CSS, sem JavaScript), fade curto.
+   Navegador sem suporte ignora a regra. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-base);
+    animation-timing-function: var(--ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .header {
+    animation: none !important;
+  }
+}

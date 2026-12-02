@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypography from '../components/sections/HeroTypography.astro';
+import Steps from '../components/sections/Steps.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { whatsappUrl, whatsappMessages } from '../lib/whatsapp';
+import { faqJsonLd } from '../lib/seo';
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Vender".
+const steps = [
+  {
+    title: 'Conversa reservada',
+    text: 'Escuto a sua história com o imóvel e o que você espera da venda.',
+  },
+  {
+    title: 'Compradores com perfil',
+    text: 'Filtro as visitas ao seu imóvel para que façam sentido. Menos visitas, mais critério.',
+  },
+  {
+    title: 'Segurança jurídica e negociação transparente',
+    text: 'Dou atenção ao aspecto jurídico e conduzo a negociação com clareza, do início ao fim.',
+  },
+];
+
+const faq = [
+  {
+    question: 'Como começa a conversa?',
+    answer: 'Pelo WhatsApp. Você conta sobre o imóvel e o que espera, e a conversa segue por lá.',
+  },
+  {
+    question: 'Meu imóvel é divulgado sem a minha autorização?',
+    answer: 'Não. O seu imóvel só é divulgado com a sua autorização.',
+  },
+  {
+    question: 'Há promessa de prazo ou de valor de venda?',
+    answer: 'Não. Não prometo prazo nem valorização. O que ofereço é clareza em cada etapa.',
+  },
+];
+---
+
+<BaseLayout
+  title="Vender imóvel com discrição | Flávio Braga"
+  description="Para proprietários que querem vender com reserva, transparência e atenção ao aspecto jurídico em BH Centro-Sul e Nova Lima. Fale com Flávio Braga pelo WhatsApp."
+  crumbs={[{ name: 'Vender com discrição', path: '/vender' }]}
+  jsonLd={faqJsonLd(faq)}
+>
+  <HeroTypography
+    compact
+    eyebrow="Para proprietários"
+    title="Vender com discrição e segurança."
+    subtitle="Para quem quer vender o imóvel com reserva, transparência e atenção ao aspecto jurídico, sem exposição desnecessária."
+  />
+  <Steps title="Como é conduzida a venda" items={steps} />
+  <FAQ title="Antes de conversar" items={faq} />
+  <CtaBand
+    title="Vamos conversar com reserva."
+    label="Falar sobre o meu imóvel"
+    href={whatsappUrl(whatsappMessages.vender)}
+  />
+</BaseLayout>

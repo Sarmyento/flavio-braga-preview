@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  items: string[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="section audience">
+  <div class="container">
+    <span class="filete" aria-hidden="true"></span>
+    <h2>{title}</h2>
+    <ul class="audience__list">
+      {items.map((item) => <li class="reveal">{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .audience {
+    background: var(--nevoa);
+  }
+
+  .audience__list {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .audience__list li {
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--dourado);
+    max-width: 38ch;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    .audience__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4) var(--space-6);
+    }
+  }
+</style>

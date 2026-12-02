@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypography from '../components/sections/HeroTypography.astro';
+import Steps from '../components/sections/Steps.astro';
+import Audience from '../components/sections/Audience.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Como trabalho".
+const steps = [
+  { text: 'Entendo quem vai morar ou investir e o que realmente importa.' },
+  { text: 'Filtro o mercado e só marco visita de imóvel que faz sentido.' },
+  { text: 'Cuido da segurança jurídica e conduzo a negociação com transparência.' },
+];
+
+const naoFaco = [
+  'Não empurro imóvel.',
+  'Não prometo valorização.',
+  'Não uso pressão de prazo.',
+  'Não decido por você.',
+];
+---
+
+<BaseLayout
+  title="Como trabalho: escuta e curadoria | Flávio Braga"
+  description="Primeiro escuto, depois indico. Conheça o método de Flávio Braga para comprar ou vender imóveis em BH Centro-Sul e Nova Lima com critério e segurança jurídica."
+  crumbs={[{ name: 'Como trabalho', path: '/como-trabalho' }]}
+>
+  <HeroTypography compact eyebrow="Método" title="Primeiro escuto. Depois indico." />
+  <Steps items={steps} />
+  <Audience title="O que eu não faço" items={naoFaco} />
+  <CtaBand title="Conte o que você procura." label="Falar no WhatsApp" href={whatsappUrl()} />
+</BaseLayout>

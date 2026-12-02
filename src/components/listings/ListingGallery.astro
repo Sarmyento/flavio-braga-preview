@@ -1,0 +1,104 @@
+---
+import { thumbOf } from '../../lib/listings';
+
+interface Props {
+  images: string[];
+  alt: string;
+}
+
+const { images, alt } = Astro.props;
+const [main, ...rest] = images;
+---
+
+<div class="gallery">
+  {
+    main ? (
+      <img
+        class="gallery__main"
+        id="gallery-main"
+        src={main}
+        alt={alt}
+        width="1400"
+        height="1050"
+        decoding="async"
+        fetchpriority="high"
+      />
+    ) : (
+      <div class="gallery__ph" role="img" aria-label="Foto do imóvel ainda não disponível">
+        <span class="mono">Foto do imóvel</span>
+      </div>
+    )
+  }
+  {
+    rest.length > 0 && (
+      <ul class="gallery__thumbs" aria-label="Mais fotos">
+        {images.map((src, i) => (
+          <li>
+            <button type="button" class="gallery__thumb" data-full={src} aria-label={`Ver foto ${i + 1} de ${images.length}`}>
+              <img src={thumbOf(src)} alt="" width="160" height="120" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<script>
+  const main = document.getElementById('gallery-main') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>('.gallery__thumb').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (main && btn.dataset.full) main.src = btn.dataset.full;
+    });
+  });
+</script>
+
+<style>
+  .gallery__main,
+  .gallery__ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--nevoa);
+    border: 1px solid var(--hortensia-claro);
+  }
+
+  .gallery__ph {
+    display: grid;
+    place-items: center;
+    color: var(--ardosia);
+    font-size: var(--text-small);
+  }
+
+  .gallery__thumbs {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: var(--space-1);
+  }
+
+  .gallery__thumb {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--hortensia-claro);
+    border-radius: var(--radius-md);
+    background: var(--branco);
+    cursor: pointer;
+  }
+
+  .gallery__thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* Sem JavaScript os botoes nao trocam a foto: escondidos */
+  :global(html:not(.js)) .gallery__thumbs {
+    display: none;
+  }
+</style>

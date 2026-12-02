@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import WhatsAppFloat from '../components/global/WhatsAppFloat.astro';
+import Tracking from '../components/global/Tracking.astro';
+import RevealInit from '../components/sections/RevealInit.astro';
+import { site } from '../config/site';
+import { withBase } from '../lib/url';
+import { agentJsonLd, breadcrumbJsonLd, websiteJsonLd } from '../lib/seo';
+import type { Crumb } from '../lib/seo';
+import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import jakarta400 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+
+// Trava de preview: sem PUBLIC_ENV=production o site sai com noindex (feed mock, sem go-live).
+const preview = import.meta.env.PUBLIC_ENV !== 'production';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Trilha de navegacao sem a Home (a Home entra sozinha como primeiro item). */
+  crumbs?: Crumb[];
+}
+
+const {
+  title = `${site.shortName}, corretor de imóveis em BH e Nova Lima`,
+  description = site.tagline,
+  image = '/og-default.png',
+  noindex = false,
+  jsonLd,
+  crumbs = [],
+} = Astro.props;
+
+const origin = Astro.site ?? new URL(site.domain);
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL(withBase(image), origin).href;
+
+// origin.href termina em "/": os helpers montam URLs com `${origin}/caminho`, entao tiramos a barra final.
+const root = origin.href.replace(/\/$/, '');
+const baseLd = [agentJsonLd(site, root), websiteJsonLd(site, root)];
+const crumbLd = crumbs.length ? [breadcrumbJsonLd([{ name: 'Início', path: '/' }, ...crumbs], root)] : [];
+const pageLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allLd = [...baseLd, ...crumbLd, ...pageLd];
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={site.themeColor} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    <meta property="og:locale" content="pt_BR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
+    <link rel="preload" as="font" type="font/woff2" href={cormorant500} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jakarta400} crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
+    <Tracking />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+    <RevealInit />
+  </body>
+</html>
+
+<style is:global>
+  main {
+    min-height: 60vh;
+  }
+</style>

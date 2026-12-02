@@ -1,0 +1,122 @@
+---
+import { withBase } from '../../lib/url';
+
+interface Action {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  primary?: Action;
+  secondary?: Action;
+  note?: string;
+  /** Paginas internas: menos altura, h1 menor. */
+  compact?: boolean;
+}
+
+const { eyebrow, title, subtitle, primary, secondary, note, compact = false } = Astro.props;
+
+// Evita quebrar "Centro-Sul" no hifen em telas estreitas (texto vem de site.ts, nao de usuario).
+const noBreak = (text: string) => text.replace('Centro-Sul', '<span style="white-space:nowrap">Centro-Sul</span>');
+---
+
+<section class:list={['hero', 'on-dark', { 'hero--compact': compact }]}>
+  <div class="container hero__inner">
+    <span class="filete" aria-hidden="true"></span>
+    {eyebrow && <p class="eyebrow" set:html={noBreak(eyebrow)} />}
+    <h1>{title}</h1>
+    {subtitle && <p class="hero__lead">{subtitle}</p>}
+    {
+      (primary || secondary) && (
+        <div class="hero__actions">
+          {primary && (
+            <a
+              class="btn btn-gold"
+              href={withBase(primary.href)}
+              target={primary.external ? '_blank' : undefined}
+              rel={primary.external ? 'noopener noreferrer' : undefined}
+            >
+              {primary.label}
+            </a>
+          )}
+          {secondary && (
+            <a class="btn btn-secondary" href={withBase(secondary.href)}>
+              {secondary.label}
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+  {
+    note && (
+      <div class="container hero__note">
+        <p class="mono">{note}</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    padding-block: 6rem 4rem;
+  }
+
+  .hero--compact {
+    padding-block: 4rem 3rem;
+  }
+
+  .hero__inner {
+    max-width: 1200px;
+  }
+
+  .hero h1 {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 1.2rem + 4.5vw, 3.75rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero--compact h1 {
+    font-size: clamp(2rem, 1.2rem + 3vw, 2.75rem);
+  }
+
+  .hero__lead {
+    max-width: 52ch;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .hero__note {
+    margin-top: var(--space-8);
+  }
+
+  .hero__note p {
+    margin: 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--ardosia);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--hortensia);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: 9rem 5rem;
+    }
+
+    .hero--compact {
+      padding-block: 5.5rem 4rem;
+    }
+  }
+</style>

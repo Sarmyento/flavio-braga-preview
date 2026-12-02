@@ -1,0 +1,22 @@
+/* Gerado por scripts/apply-brand.mjs a partir do brand.json e do MASTER.md. Nao editar manualmente. */
+:root {
+  --marinho: var(--color-primary);
+  --linho: var(--color-neutral-100);
+  --ardosia: var(--color-neutral-500);
+  --hortensia: var(--color-secondary);
+  --nevoa: #E9EEF4;
+  --hortensia-claro: #C9D5E3;
+  --dourado: #C59B43;
+  --bronze: #7F6504;
+  --branco: #FFFFFF;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* forma: cantos retos e sem sombra (MASTER secao 4) */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --shadow-soft: none;
+  /* movimento discreto (MASTER secao 5) */
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+}

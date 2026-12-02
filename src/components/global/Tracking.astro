@@ -1,0 +1,21 @@
+---
+/**
+ * GA4: so carrega em producao e com PUBLIC_GA4_ID definido (Cloudflare Pages).
+ * Pendencia A20: ligar apenas junto com aviso de consentimento e politica de privacidade.
+ */
+const ga4 = import.meta.env.PUBLIC_ENV === 'production' ? import.meta.env.PUBLIC_GA4_ID : undefined;
+---
+
+{ga4 && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+    <script is:inline define:vars={{ ga4 }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', ga4);
+    </script>
+  </>
+)}

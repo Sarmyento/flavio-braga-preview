@@ -1,0 +1,80 @@
+---
+interface Item {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  items: Item[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="section faq">
+  <div class="container faq__inner reveal">
+    <span class="filete" aria-hidden="true"></span>
+    <h2>{title}</h2>
+    <div class="faq__list">
+      {
+        items.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--nevoa);
+  }
+
+  .faq__inner {
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  details {
+    background: var(--branco);
+    border: 1px solid var(--hortensia-claro);
+    border-radius: var(--radius-md);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: var(--space-1) var(--space-3);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background var(--motion-fast) var(--ease);
+  }
+
+  summary:hover {
+    background: var(--linho);
+  }
+
+  details[open] summary {
+    border-bottom: 1px solid var(--hortensia-claro);
+  }
+
+  details p {
+    margin: 0;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    color: var(--ardosia);
+  }
+</style>

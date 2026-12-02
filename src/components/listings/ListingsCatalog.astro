@@ -1,0 +1,151 @@
+---
+import type { Listing } from '../../lib/listings';
+import { getFilterOptions } from '../../lib/listings';
+import { whatsappUrl } from '../../lib/whatsapp';
+import ListingsGrid from './ListingsGrid.astro';
+
+interface Props {
+  listings: Listing[];
+  mock?: boolean;
+}
+
+const { listings, mock = false } = Astro.props;
+const options = getFilterOptions(listings);
+const filters = [
+  { key: 'cidade', label: 'Cidade', values: options.cities },
+  { key: 'bairro', label: 'Bairro', values: options.neighborhoods },
+  { key: 'tipo', label: 'Tipo', values: options.types },
+];
+---
+
+<section class="section" id="catalogo">
+  <div class="container">
+    {
+      listings.length > 0 && (
+        <form class="filters" id="filters" aria-label="Filtrar imóveis">
+          {filters.map((f) => (
+            <div class="filters__field">
+              <label for={`f-${f.key}`}>{f.label}</label>
+              <select id={`f-${f.key}`} data-filter={f.key}>
+                <option value="">Todos</option>
+                {f.values.map((v) => <option value={v}>{v}</option>)}
+              </select>
+            </div>
+          ))}
+          <button class="btn btn-secondary" type="button" id="filters-clear">Limpar filtros</button>
+        </form>
+      )
+    }
+
+    <h2 class="sr-only">Lista de imóveis</h2>
+    <p class="count" id="count" role="status" aria-live="polite">
+      {listings.length === 1 ? '1 imóvel' : `${listings.length} imóveis`}
+    </p>
+
+    <ListingsGrid listings={listings} mock={mock} filterable />
+
+    <div class="empty" id="empty" hidden={listings.length > 0}>
+      <p>Nenhum imóvel com esses filtros agora. Fale com o Flávio para conversar sobre o que você procura.</p>
+      <a class="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-item]'));
+  const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('select[data-filter]'));
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  const clear = document.getElementById('filters-clear');
+
+  const label = (n: number) => (n === 1 ? '1 imóvel' : `${n} imóveis`);
+
+  function apply(syncUrl: boolean) {
+    const active = Object.fromEntries(selects.map((s) => [s.dataset.filter as string, s.value]));
+    let visible = 0;
+    for (const li of items) {
+      const ok = Object.entries(active).every(([key, value]) => !value || li.dataset[key] === value);
+      li.hidden = !ok;
+      if (ok) visible += 1;
+    }
+    if (count) count.textContent = label(visible);
+    if (empty) empty.hidden = visible !== 0;
+    if (syncUrl) {
+      const params = new URLSearchParams();
+      for (const [key, value] of Object.entries(active)) if (value) params.set(key, value);
+      const query = params.toString();
+      history.replaceState(null, '', query ? `?${query}` : location.pathname);
+    }
+  }
+
+  // Estado inicial vem da URL (?cidade=...&bairro=...&tipo=...)
+  const params = new URLSearchParams(location.search);
+  for (const select of selects) {
+    const wanted = params.get(select.dataset.filter as string);
+    if (wanted && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted;
+    select.addEventListener('change', () => apply(true));
+  }
+  clear?.addEventListener('click', () => {
+    for (const select of selects) select.value = '';
+    apply(true);
+  });
+  apply(false);
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: var(--space-2);
+    align-items: end;
+    margin-bottom: var(--space-3);
+  }
+
+  .filters__field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  select {
+    font: inherit;
+    color: var(--marinho);
+    background: var(--branco);
+    border: 1px solid var(--ardosia);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+    width: 100%;
+  }
+
+  .count {
+    margin: 0 0 var(--space-3);
+    color: var(--ardosia);
+    font-size: var(--text-small);
+  }
+
+  .empty {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    background: var(--nevoa);
+    border-left: 2px solid var(--dourado);
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  /* Sem JavaScript os filtros nao funcionam: escondidos, a lista completa continua visivel */
+  :global(html:not(.js)) .filters {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .filters {
+      grid-template-columns: repeat(3, 1fr) auto;
+    }
+  }
+</style>

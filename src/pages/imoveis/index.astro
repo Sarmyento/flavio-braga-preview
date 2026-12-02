@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroTypography from '../../components/sections/HeroTypography.astro';
+import ListingsCatalog from '../../components/listings/ListingsCatalog.astro';
+import { site } from '../../config/site';
+import { getFeedMeta, getListings } from '../../lib/listings';
+import { itemListJsonLd } from '../../lib/seo';
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Imoveis". Filtros: cidade, bairro e tipo
+// (o feed XML-FEED-v1 nao traz operacao; ver copy.md).
+const listings = getListings();
+const { isMock } = getFeedMeta();
+const root = (Astro.site ?? new URL(site.domain)).href.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Imóveis em BH Centro-Sul e Nova Lima | Flávio Braga"
+  description="Seleção de apartamentos, casas e coberturas de médio e alto padrão em BH Centro-Sul e Nova Lima, escolhidos com critério por Flávio Braga, CRECI-MG 64.193-F."
+  crumbs={[{ name: 'Imóveis', path: '/imoveis' }]}
+  jsonLd={listings.length ? [itemListJsonLd(listings, root, 'Imóveis')] : []}
+>
+  <HeroTypography
+    compact
+    title="Imóveis"
+    subtitle="Seleção de imóveis de médio e alto padrão em BH Centro-Sul e Nova Lima. Valores e condições são informados pelo anunciante e podem mudar. Confirme com o Flávio."
+  />
+  <ListingsCatalog listings={listings} mock={isMock} />
+</BaseLayout>

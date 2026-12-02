@@ -1,0 +1,146 @@
+---
+import { site } from '../../config/site';
+
+/**
+ * Formulario que monta a mensagem e abre o WhatsApp. Nada e enviado nem gravado em servidor (v1).
+ * Textos: projetos/flavio-braga-site/copy.md, secao "Contato".
+ */
+const intents = [
+  { value: 'comprar', label: 'Comprar um imóvel', phrase: 'comprar um imóvel' },
+  { value: 'vender', label: 'Vender um imóvel', phrase: 'vender um imóvel' },
+  { value: 'investir', label: 'Investir', phrase: 'investir' },
+  { value: 'outro', label: 'Outro assunto', phrase: 'tratar de outro assunto' },
+];
+const phrases = Object.fromEntries(intents.map((i) => [i.value, i.phrase]));
+---
+
+<form
+  class="wa-form"
+  id="wa-form"
+  data-number={site.whatsapp.number}
+  data-greeting="Olá, Flávio."
+  data-phrases={JSON.stringify(phrases)}
+>
+  <div class="field">
+    <label for="wa-nome">Seu nome</label>
+    <input id="wa-nome" name="nome" type="text" autocomplete="name" required />
+  </div>
+
+  <div class="field">
+    <label for="wa-quero">Quero</label>
+    <select id="wa-quero" name="quero" required>
+      <option value="" disabled selected>Selecione</option>
+      {intents.map((i) => <option value={i.value}>{i.label}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="wa-msg">Mensagem</label>
+    <textarea id="wa-msg" name="msg" rows="4" placeholder="Conte em poucas palavras o que você procura."></textarea>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Abrir no WhatsApp</button>
+
+  <p class="wa-form__note">
+    Ao continuar, o WhatsApp abre com a sua mensagem pronta. Este site não grava o que você digita neste formulário.
+  </p>
+  <p class="wa-form__status" id="wa-form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('wa-form') as HTMLFormElement | null;
+  const status = document.getElementById('wa-form-status');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const nome = String(data.get('nome') ?? '').trim();
+    const quero = String(data.get('quero') ?? '');
+    const msg = String(data.get('msg') ?? '').trim();
+    const phrases = JSON.parse(form.dataset.phrases ?? '{}') as Record<string, string>;
+
+    const parts = [`${form.dataset.greeting} Meu nome é ${nome}.`, `Quero ${phrases[quero] ?? 'conversar'}.`];
+    if (msg) parts.push(msg);
+    const url = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(parts.join(' '))}`;
+
+    // Evita abrir o WhatsApp duas vezes se a pessoa clicar de novo (guia UX: prevenir envio duplo)
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submit) {
+      submit.disabled = true;
+      window.setTimeout(() => {
+        submit.disabled = false;
+      }, 3000);
+    }
+
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (status) {
+      status.textContent = opened
+        ? 'Abrindo o WhatsApp com a sua mensagem. Se não abrir, use o link: '
+        : 'Seu navegador bloqueou a janela. Use o link: ';
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'abrir o WhatsApp';
+      status.appendChild(link);
+    }
+  });
+</script>
+
+<style>
+  .wa-form {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 560px;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: var(--marinho);
+    background: var(--branco);
+    border: 1px solid var(--ardosia);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .wa-form .btn {
+    justify-self: start;
+  }
+
+  .wa-form__note {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--ardosia);
+  }
+
+  .wa-form__status {
+    margin: 0;
+    min-height: 1.5em;
+    font-size: var(--text-small);
+  }
+
+  /* Sem JavaScript o formulario nao funciona: o aviso abaixo orienta o contato direto */
+  :global(html:not(.js)) .wa-form {
+    display: none;
+  }
+</style>

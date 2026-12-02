@@ -1,0 +1,32 @@
+<script is:inline>
+  // Reveal ao rolar: uma vez por elemento. Script inline (nao espera o bundle) para que o que ja esta na
+  // primeira tela apareca na hora, sem animacao e sem atrasar o LCP. Reduced motion e navegador sem
+  // IntersectionObserver mostram tudo sem animacao.
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+      return;
+    }
+    var first = true;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        var initial = first;
+        first = false;
+        for (var j = 0; j < entries.length; j++) {
+          var entry = entries[j];
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            // Primeira leva (ja visivel ao carregar ou acima da tela): aparece direto, sem transicao
+            if (initial || entry.boundingClientRect.top < 0) entry.target.classList.add('reveal--now');
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    for (var k = 0; k < items.length; k++) observer.observe(items[k]);
+  })();
+</script>

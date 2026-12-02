@@ -1,0 +1,145 @@
+---
+import type { Listing } from '../../lib/listings';
+import { cardImage, listingFacts, listingHref, listingLocation } from '../../lib/listings';
+
+interface Props {
+  listing: Listing;
+  /** Mostra o aviso "Dados de exemplo" quando o feed e de teste (so no preview). */
+  mock?: boolean;
+}
+
+const { listing, mock = false } = Astro.props;
+const img = cardImage(listing);
+const sizes = '(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw';
+---
+
+<article class="card">
+  <a class="card__link" href={listingHref(listing)}>
+    <div class="card__media">
+      {
+        img ? (
+          <picture>
+            {img.optimized && img.avif && <source type="image/avif" srcset={`${img.avifSm} 400w, ${img.avif} 800w`} sizes={sizes} />}
+            {img.optimized && <source type="image/webp" srcset={`${img.srcSm} 400w, ${img.src} 800w`} sizes={sizes} />}
+            <img
+              src={img.optimized ? img.srcSm : img.src}
+              alt={`${listing.title}, ${listingLocation(listing)}`}
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low"
+            />
+          </picture>
+        ) : (
+          <div class="card__ph" role="img" aria-label="Foto do imóvel ainda não disponível">
+            <span class="mono">Foto do imóvel</span>
+          </div>
+        )
+      }
+      {mock && <span class="card__mock">Dados de exemplo</span>}
+    </div>
+    <div class="card__body">
+      <p class="card__loc eyebrow">{listingLocation(listing)}</p>
+      <h3>{listing.title}</h3>
+      <p class="card__facts mono">{listingFacts(listing).join(' · ')}</p>
+      <p class="card__code mono">Cód. {listing.id}</p>
+      <p class="card__price">{listing.price}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card {
+    height: 100%;
+    background: var(--branco);
+    border: 1px solid var(--hortensia-claro);
+    border-radius: var(--radius-md);
+    transition: border-color var(--motion-fast) var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--ardosia);
+  }
+
+  .card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--nevoa);
+  }
+
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--motion-base) var(--ease);
+  }
+
+  .card:hover .card__media img {
+    transform: scale(1.02);
+  }
+
+  .card__ph {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--ardosia);
+    font-size: var(--text-small);
+  }
+
+  .card__mock {
+    position: absolute;
+    left: var(--space-1);
+    top: var(--space-1);
+    padding: 2px 8px;
+    background: var(--marinho);
+    color: var(--linho);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-3);
+  }
+
+  .card__loc {
+    margin-bottom: var(--space-1);
+  }
+
+  .card__body h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .card__facts {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--marinho);
+  }
+
+  .card__code {
+    margin: 2px 0 var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--ardosia);
+  }
+
+  .card__price {
+    margin: auto 0 0;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+</style>

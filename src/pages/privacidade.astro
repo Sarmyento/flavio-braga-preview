@@ -1,0 +1,26 @@
+---
+import { withBase } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// O texto juridico sera produzido pelo A20 (minuta em clientes/flavio-braga/compliance/) com revisao.
+// Nao publicar texto improvisado: este placeholder so existe no preview. Pendencia do go-live.
+---
+
+<BaseLayout
+  title="Política de privacidade | Flávio Braga"
+  description="Política de privacidade do site de Flávio Braga Consultoria Imobiliária: como são tratados os dados pessoais de quem entra em contato pelo site."
+  crumbs={[{ name: 'Política de privacidade', path: '/privacidade' }]}
+>
+  <section class="section" data-golive-blocker="texto-da-politica-de-privacidade">
+    <div class="container narrow">
+      <h1>Política de privacidade</h1>
+      <p>Para tratar de dados pessoais, fale com Flávio Braga pela página <a href={withBase('/contato')}>Contato</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+</style>

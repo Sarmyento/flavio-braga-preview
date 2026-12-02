@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypography from '../components/sections/HeroTypography.astro';
+import WhatsAppForm from '../components/forms/WhatsAppForm.astro';
+import { site } from '../config/site';
+import { whatsappUrl } from '../lib/whatsapp';
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Contato".
+const waUrl = whatsappUrl();
+---
+
+<BaseLayout
+  title="Contato | Flávio Braga Consultoria Imobiliária"
+  description="Fale com Flávio Braga pelo WhatsApp (31) 99545-3541 ou pelo formulário sobre compra, venda ou investimento em imóveis em BH Centro-Sul e Nova Lima."
+  crumbs={[{ name: 'Contato', path: '/contato' }]}
+>
+  <HeroTypography
+    compact
+    title="Vamos conversar."
+    subtitle="Conte o que você procura ou o imóvel que deseja vender."
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <WhatsAppForm />
+        <noscript>
+          <p>
+            Para falar agora, use o <a href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+          </p>
+        </noscript>
+      </div>
+
+      <aside class="contact__info" aria-label="Dados de contato">
+        <span class="filete" aria-hidden="true"></span>
+        <h2>Contato direto</h2>
+        <ul>
+          <li>
+            <span class="label">WhatsApp</span>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer"><span class="mono">{site.contact.phone}</span></a>
+          </li>
+          <li>
+            <span class="label">E-mail</span>
+            <!--email_off-->
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            <!--email_on-->
+          </li>
+          <li>
+            <span class="label">Instagram</span>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">@flaviobragaimoveis</a>
+          </li>
+          <li>
+            <span class="label">Atendimento</span>
+            <span>BH Centro-Sul e Nova Lima</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact__info h2 {
+    font-size: 1.75rem;
+  }
+
+  .contact__info ul {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .contact__info li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .contact__info a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  @media (min-width: 900px) {
+    .contact {
+      grid-template-columns: 1.2fr 1fr;
+      gap: calc(var(--space-base) * 12);
+    }
+  }
+</style>

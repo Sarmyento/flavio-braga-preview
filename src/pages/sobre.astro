@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypography from '../components/sections/HeroTypography.astro';
+import Audience from '../components/sections/Audience.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { site } from '../config/site';
+import { whatsappUrl } from '../lib/whatsapp';
+
+// Textos: projetos/flavio-braga-site/copy.md, secao "Sobre". Sem historico, numeros ou premios (briefing nao traz).
+const valores = [
+  'Ética, transparência e verdade.',
+  'Segurança jurídica e patrimonial.',
+  'Discrição para quem compra e para quem vende.',
+];
+---
+
+<BaseLayout
+  title={`Sobre Flávio Braga, corretor ${site.creci}`}
+  description="Consultor imobiliário técnico e acessível, com atuação em BH Centro-Sul e Nova Lima e foco em imóveis de médio e alto padrão. Ética, transparência e discrição."
+  crumbs={[{ name: 'Sobre', path: '/sobre' }]}
+>
+  <HeroTypography compact eyebrow={`Corretor de imóveis · ${site.creci}`} title="Flávio Braga" />
+
+  <section class="section">
+    <div class="container about">
+      <div class="about__text reveal">
+        <p>
+          Atuo na região Centro-Sul de Belo Horizonte e em Nova Lima, com foco em imóveis de médio e alto padrão.
+        </p>
+        <p>
+          Meu trabalho parte de três palavras: confiança, conhecimento e assertividade. Explico com clareza o que é
+          jurídico e construtivo, e escuto antes de sugerir.
+        </p>
+      </div>
+      {/* Espaco da foto: entra o look aprovado (ou foto real). Pendencia do go-live. */}
+      <div class="about__photo reveal" data-golive-blocker="foto-do-flavio" role="img" aria-label="Espaço reservado para a foto do Flávio Braga">
+        <span class="mono">Foto do Flávio (a receber)</span>
+      </div>
+    </div>
+  </section>
+
+  <Audience title="O que não negocio" items={valores} />
+  <CtaBand title="Vamos começar pela conversa." label="Conversar com Flávio Braga" href={whatsappUrl()} />
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .about__text p {
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+
+  .about__photo {
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    background: var(--nevoa);
+    border: 1px solid var(--hortensia-claro);
+    color: var(--ardosia);
+    font-size: var(--text-small);
+    text-align: center;
+    padding: var(--space-3);
+  }
+
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

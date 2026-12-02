@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# P4: feed CRM e fotos otimizadas (gerados no prebuild)
+public/data/listings.xml
+public/images/listings/opt/
+
+# Documentos internos (nao publicar)
+docs/

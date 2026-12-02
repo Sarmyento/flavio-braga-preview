@@ -1,0 +1,39 @@
+---
+import { withBase } from '../../lib/url';
+import type { Listing } from '../../lib/listings';
+import ListingsGrid from '../listings/ListingsGrid.astro';
+
+interface Props {
+  listings: Listing[];
+  mock?: boolean;
+}
+
+const { listings, mock = false } = Astro.props;
+---
+
+{
+  listings.length > 0 && (
+    <section class="section featured">
+      <div class="container">
+        <span class="filete" aria-hidden="true" />
+        <p class="eyebrow">Seleção do Flávio</p>
+        <h2>Imóveis escolhidos com critério</h2>
+        <div class="featured__grid">
+          <ListingsGrid listings={listings} mock={mock} />
+        </div>
+        <a class="btn btn-secondary" href={withBase('/imoveis')}>Ver todos os imóveis</a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  /* O bloco de pilares logo acima ja tem o respiro inferior: esta secao entra sem repetir o superior */
+  .featured {
+    padding-top: 0;
+  }
+
+  .featured__grid {
+    margin: var(--space-4) 0;
+  }
+</style>

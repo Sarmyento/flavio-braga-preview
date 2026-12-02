@@ -1,0 +1,70 @@
+---
+interface Item {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  items: Item[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <h2 class="pillars__title">{title}</h2>
+    <ul class="pillars">
+      {
+        items.map((item) => (
+          <li class="pillar reveal">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pillars__title {
+    margin-bottom: var(--space-6);
+    max-width: 24ch;
+  }
+
+  .pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .pillar {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--hortensia-claro);
+  }
+
+  .pillar h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .pillar p {
+    color: var(--ardosia);
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .pillars {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pillars {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
