@@ -74,11 +74,9 @@ const phrases = Object.fromEntries(intents.map((i) => [i.value, i.phrase]));
       }, 3000);
     }
 
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(url, '_blank', 'noopener,noreferrer');
     if (status) {
-      status.textContent = opened
-        ? 'Abrindo o WhatsApp com a sua mensagem. Se não abrir, use o link: '
-        : 'Seu navegador bloqueou a janela. Use o link: ';
+      status.textContent = 'Abrindo o WhatsApp com a sua mensagem. Se não abrir, use o link: ';
       const link = document.createElement('a');
       link.href = url;
       link.target = '_blank';

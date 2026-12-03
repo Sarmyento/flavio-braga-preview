@@ -48,9 +48,14 @@ const [main, ...rest] = images;
 
 <script>
   const main = document.getElementById('gallery-main') as HTMLImageElement | null;
+  const baseAlt = main?.alt ?? '';
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.gallery__thumb')];
   document.querySelectorAll<HTMLButtonElement>('.gallery__thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (main && btn.dataset.full) main.src = btn.dataset.full;
+      if (main && btn.dataset.full) {
+        main.src = btn.dataset.full;
+        main.alt = `${baseAlt}, foto ${thumbs.indexOf(btn) + 1} de ${thumbs.length}`;
+      }
       document.querySelectorAll('.gallery__thumb').forEach((b) => b.removeAttribute('aria-current'));
       btn.setAttribute('aria-current', 'true');
     });

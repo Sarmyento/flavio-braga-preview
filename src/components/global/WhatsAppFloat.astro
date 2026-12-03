@@ -49,8 +49,9 @@ const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(mes
     background: var(--ardosia);
   }
 
-  /* Foco sobre Marinho: contorno dourado */
+  /* O botao fica sobre Linho: contorno bronze (dourado sobre Linho nao chega a 3:1) */
   .wa-float:focus-visible {
-    outline-color: var(--dourado);
+    outline-color: var(--bronze);
+    outline-offset: 3px;
   }
 </style>
