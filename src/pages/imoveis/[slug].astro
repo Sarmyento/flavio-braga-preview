@@ -43,6 +43,7 @@ const ficha = [
 ---
 
 <BaseLayout
+  waMessage={whatsappMessages.imovel(listing.id, listing.title)}
   title={listingSeoTitle(listing)}
   description={metaDescription(listing)}
   crumbs={[
@@ -94,7 +95,7 @@ const ficha = [
               </ul>
             )
           }
-          <a class="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar sobre este imóvel</a>
+          <a class="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">Conversar sobre este imóvel<span class="sr-only"> (abre em nova aba)</span></a>
           <p class="detail__reply">A conversa segue pelo WhatsApp.</p>
           <p class="detail__note">
             {site.name} · <span class="mono">{site.creci}</span>. Informações sujeitas a confirmação.

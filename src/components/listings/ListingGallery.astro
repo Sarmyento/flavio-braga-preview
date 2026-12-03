@@ -1,12 +1,14 @@
 ---
 import { thumbOf } from '../../lib/listings';
+import { withBase } from '../../lib/url';
 
 interface Props {
   images: string[];
   alt: string;
 }
 
-const { images, alt } = Astro.props;
+const { images: rawImages, alt } = Astro.props;
+const images = rawImages.map(withBase);
 const [main, ...rest] = images;
 ---
 
@@ -49,6 +51,8 @@ const [main, ...rest] = images;
   document.querySelectorAll<HTMLButtonElement>('.gallery__thumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (main && btn.dataset.full) main.src = btn.dataset.full;
+      document.querySelectorAll('.gallery__thumb').forEach((b) => b.removeAttribute('aria-current'));
+      btn.setAttribute('aria-current', 'true');
     });
   });
 </script>

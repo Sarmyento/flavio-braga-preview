@@ -108,7 +108,6 @@ export function listingJsonLd(listing: Listing, origin: string) {
             price: listing.priceValue,
             priceCurrency: 'BRL',
             url,
-            availability: 'https://schema.org/InStock',
             seller: { '@id': agentId(origin) },
           },
         }

@@ -10,7 +10,7 @@ const waUrl = whatsappUrl();
 ---
 
 <BaseLayout
-  title="Contato | Flávio Braga Consultoria Imobiliária"
+  title="Contato | Flávio Braga"
   description="Fale com Flávio Braga pelo WhatsApp (31) 99545-3541 ou pelo formulário sobre compra, venda ou investimento em imóveis em BH Centro-Sul e Nova Lima."
   crumbs={[{ name: 'Contato', path: '/contato' }]}
 >
@@ -26,7 +26,7 @@ const waUrl = whatsappUrl();
         <WhatsAppForm />
         <noscript>
           <p>
-            Para falar agora, use o <a href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+            Para falar agora, use o <a href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>.
           </p>
         </noscript>
       </div>
@@ -37,7 +37,7 @@ const waUrl = whatsappUrl();
         <ul>
           <li>
             <span class="label">WhatsApp</span>
-            <a href={waUrl} target="_blank" rel="noopener noreferrer"><span class="mono">{site.contact.phone}</span></a>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer"><span class="mono">{site.contact.phone}</span><span class="sr-only"> (abre em nova aba)</span></a>
           </li>
           <li>
             <span class="label">E-mail</span>
@@ -47,7 +47,7 @@ const waUrl = whatsappUrl();
           </li>
           <li>
             <span class="label">Instagram</span>
-            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">@flaviobragaimoveis</a>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">@flaviobragaimoveis<span class="sr-only"> (abre em nova aba)</span></a>
           </li>
           <li>
             <span class="label">Atendimento</span>

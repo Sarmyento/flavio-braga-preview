@@ -1,6 +1,7 @@
 ---
 import type { Listing } from '../../lib/listings';
 import { cardImage, listingFacts, listingHref, listingLocation } from '../../lib/listings';
+import { withBase } from '../../lib/url';
 
 interface Props {
   listing: Listing;
@@ -19,10 +20,10 @@ const sizes = '(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw';
       {
         img ? (
           <picture>
-            {img.optimized && img.avif && <source type="image/avif" srcset={`${img.avifSm} 400w, ${img.avif} 800w`} sizes={sizes} />}
-            {img.optimized && <source type="image/webp" srcset={`${img.srcSm} 400w, ${img.src} 800w`} sizes={sizes} />}
+            {img.optimized && img.avif && <source type="image/avif" srcset={`${withBase(img.avifSm)} 400w, ${withBase(img.avif)} 800w`} sizes={sizes} />}
+            {img.optimized && <source type="image/webp" srcset={`${withBase(img.srcSm)} 400w, ${withBase(img.src)} 800w`} sizes={sizes} />}
             <img
-              src={img.optimized ? img.srcSm : img.src}
+              src={withBase(img.optimized ? img.srcSm : img.src)}
               alt={`${listing.title}, ${listingLocation(listing)}`}
               width="400"
               height="300"

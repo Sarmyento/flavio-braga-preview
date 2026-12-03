@@ -11,15 +11,15 @@ import { faqJsonLd } from '../lib/seo';
 const steps = [
   {
     title: 'Conversa reservada',
-    text: 'Escuto a sua história com o imóvel e o que você espera da venda.',
+    text: 'Você conta sobre o imóvel e o que espera da venda, com atendimento reservado.',
   },
   {
-    title: 'Compradores com perfil',
-    text: 'Filtro as visitas ao seu imóvel para que façam sentido. Menos visitas, mais critério.',
+    title: 'Atenção ao aspecto jurídico',
+    text: 'A segurança jurídica e patrimonial é um dos pilares do atendimento.',
   },
   {
-    title: 'Segurança jurídica e negociação transparente',
-    text: 'Dou atenção ao aspecto jurídico e conduzo a negociação com clareza, do início ao fim.',
+    title: 'Negociação transparente',
+    text: 'Conduzida com ética e clareza, do início ao fim e sem pressão.',
   },
 ];
 
@@ -29,17 +29,14 @@ const faq = [
     answer: 'Pelo WhatsApp. Você conta sobre o imóvel e o que espera, e a conversa segue por lá.',
   },
   {
-    question: 'Meu imóvel é divulgado sem a minha autorização?',
-    answer: 'Não. O seu imóvel só é divulgado com a sua autorização.',
-  },
-  {
     question: 'Há promessa de prazo ou de valor de venda?',
-    answer: 'Não. Não prometo prazo nem valorização. O que ofereço é clareza em cada etapa.',
+    answer: 'Não. Não há promessa de prazo nem de valorização. O que se oferece é clareza em cada etapa.',
   },
 ];
 ---
 
 <BaseLayout
+  waMessage={whatsappMessages.vender}
   title="Vender imóvel com discrição | Flávio Braga"
   description="Para proprietários que querem vender com reserva, transparência e atenção ao aspecto jurídico em BH Centro-Sul e Nova Lima. Fale com Flávio Braga pelo WhatsApp."
   crumbs={[{ name: 'Vender com discrição', path: '/vender' }]}

@@ -7,16 +7,16 @@ import { site } from '../config/site';
 import { whatsappUrl } from '../lib/whatsapp';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Sobre". Sem historico, numeros ou premios (briefing nao traz).
-const valores = [
-  'Ética, transparência e verdade.',
-  'Segurança jurídica e patrimonial.',
-  'Discrição para quem compra e para quem vende.',
+const regiao = [
+  'Belo Horizonte, na região Centro-Sul.',
+  'Nova Lima.',
+  'Imóveis de médio e alto padrão.',
 ];
 ---
 
 <BaseLayout
   title={`Sobre Flávio Braga, corretor ${site.creci}`}
-  description="Consultor imobiliário técnico e acessível, com atuação em BH Centro-Sul e Nova Lima e foco em imóveis de médio e alto padrão. Ética, transparência e discrição."
+  description="Flávio Braga, corretor de imóveis em BH Centro-Sul e Nova Lima, com foco em médio e alto padrão. Confiança, conhecimento, assertividade e discrição."
   crumbs={[{ name: 'Sobre', path: '/sobre' }]}
 >
   <HeroTypography compact eyebrow={`Corretor de imóveis · ${site.creci}`} title="Flávio Braga" />
@@ -25,11 +25,11 @@ const valores = [
     <div class="container about">
       <div class="about__text reveal">
         <p>
-          Atuo na região Centro-Sul de Belo Horizonte e em Nova Lima, com foco em imóveis de médio e alto padrão.
+          Flávio atua na região Centro-Sul de Belo Horizonte e em Nova Lima, com foco em imóveis de médio e alto padrão.
         </p>
         <p>
-          Meu trabalho parte de três palavras: confiança, conhecimento e assertividade. Explico com clareza o que é
-          jurídico e construtivo, e escuto antes de sugerir.
+          O trabalho parte de três palavras: confiança, conhecimento e assertividade. Flávio explica com clareza o que
+          é jurídico e construtivo, e escuta antes de sugerir.
         </p>
       </div>
       {/* Espaco da foto: entra o look aprovado (ou foto real). Pendencia do go-live. */}
@@ -39,7 +39,7 @@ const valores = [
     </div>
   </section>
 
-  <Audience title="O que não negocio" items={valores} />
+  <Audience title="Onde Flávio atua" items={regiao} />
   <CtaBand title="Vamos começar pela conversa." label="Conversar com Flávio Braga" href={whatsappUrl()} />
 </BaseLayout>
 

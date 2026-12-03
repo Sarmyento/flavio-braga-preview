@@ -1,7 +1,8 @@
 ---
 import { site } from '../../config/site';
 
-const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
+const { message = site.whatsapp.message } = Astro.props;
+const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
 ---
 
 <a
@@ -9,7 +10,7 @@ const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(sit
   href={url}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={`Falar com ${site.shortName} no WhatsApp`}
+  aria-label={`Falar com ${site.shortName} no WhatsApp (abre em nova aba)`}
 >
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
     <path
@@ -37,6 +38,11 @@ const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(sit
     color: var(--linho);
     border: 1px solid var(--dourado);
     transition: background var(--motion-fast) var(--ease);
+  }
+
+  /* Menu mobile aberto: o botao nao pode cobrir o menu */
+  :global(body:has(.header[data-menu='open'])) .wa-float {
+    display: none;
   }
 
   .wa-float:hover {

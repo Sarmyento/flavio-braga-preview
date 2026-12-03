@@ -26,7 +26,8 @@ function hashUrl(url) {
 }
 
 async function download(url) {
-  const response = await fetch(url, {
+  // A URL vem do XML (com `&amp;`); a requisicao usa o `&` real.
+  const response = await fetch(url.replace(/&amp;/g, '&'), {
     headers: { 'User-Agent': 'sarmy-sites-scaffold-optimizer/1.0' },
     signal: AbortSignal.timeout(45000),
   });
@@ -120,7 +121,7 @@ async function main() {
     return;
   }
 
-  const urls = [...xml.matchAll(/https?:\/\/[^\s<>|"']+\.(?:jpe?g|png|webp|gif)/gi)].map((m) => m[0]);
+  const urls = [...xml.matchAll(/https?:\/\/(?:images\.unsplash\.com\/[^\s<>|"']+|[^\s<>|"']+\.(?:jpe?g|png|webp|gif))/gi)].map((m) => m[0]);
   const unique = [...new Set(urls)];
   if (!unique.length) {
     console.log('[optimize-listings] no remote images found; ensuring local AVIF variants.');

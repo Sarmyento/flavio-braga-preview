@@ -23,6 +23,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Trilha de navegacao sem a Home (a Home entra sozinha como primeiro item). */
   crumbs?: Crumb[];
+  /** Mensagem pre-escrita do WhatsApp do cabecalho e do botao flutuante (padrao: mensagem geral). */
+  waMessage?: string;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   noindex = false,
   jsonLd,
   crumbs = [],
+  waMessage,
 } = Astro.props;
 
 const origin = Astro.site ?? new URL(site.domain);
@@ -87,12 +90,12 @@ const allLd = [...baseLd, ...crumbLd, ...pageLd];
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-    <Header />
+    <Header waMessage={waMessage} />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloat />
+    <WhatsAppFloat message={waMessage} />
     <RevealInit />
   </body>
 </html>

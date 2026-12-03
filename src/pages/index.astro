@@ -19,11 +19,11 @@ const { isMock } = getFeedMeta();
 const pillars = [
   {
     title: 'Segurança jurídica e patrimonial',
-    text: 'Traduzo o que é técnico, construtivo e jurídico para uma linguagem simples, para você decidir com clareza.',
+    text: 'O que é técnico, construtivo e jurídico é traduzido para uma linguagem simples, para você decidir com clareza.',
   },
   {
     title: 'Curadoria antes da visita',
-    text: 'Só marco visita de imóvel que faz sentido para o seu perfil, para você não perder tempo com o que está fora do que procura.',
+    text: 'Curadoria dos imóveis sugeridos para visita, com foco no perfil de quem vai morar ou investir.',
   },
   {
     title: 'Discrição',
@@ -31,12 +31,12 @@ const pillars = [
   },
   {
     title: 'Ética e transparência',
-    text: 'Verdade em toda a conversa, sem pressão e sem empurrar imóvel.',
+    text: 'Clareza em toda a conversa, sem pressão e sem empurrar imóvel.',
   },
 ];
 
 const audience = [
-  'Famílias que buscam um upgrade de moradia na Zona Sul de BH ou em Nova Lima.',
+  'Famílias que buscam um upgrade de moradia na região Centro-Sul de BH ou em Nova Lima.',
   'Casais em uma nova fase da vida, em busca de menos espaço ou de um condomínio fechado.',
   'Investidores que pensam em patrimônio.',
   'Proprietários que querem vender com discrição e segurança.',
@@ -51,16 +51,16 @@ const audience = [
   <HeroTypography
     eyebrow={site.eyebrow}
     title={site.tagline}
-    subtitle="Curadoria de imóveis de médio e alto padrão, com atendimento reservado, análise criteriosa e segurança jurídica em cada etapa."
-    primary={{ label: 'Falar no WhatsApp', href: waUrl, external: true }}
+    subtitle="Curadoria de imóveis de médio e alto padrão para você não perder tempo com visitas fora do seu perfil. Atendimento reservado e atenção ao aspecto jurídico."
+    primary={{ label: 'Falar com Flávio Braga no WhatsApp', href: waUrl, external: true }}
     secondary={{ label: 'Ver imóveis', href: '/imoveis' }}
-    note={`Corretor de imóveis · ${site.creci}`}
+    note={`Flávio Braga · Corretor de imóveis · ${site.creci}`}
   />
+  <Audience title="Para quem é o atendimento" items={audience} />
   <Pillars title="O que orienta cada atendimento" items={pillars} />
   <FeaturedListings listings={featured} mock={isMock} />
-  <Audience title="Para quem eu trabalho" items={audience} />
   <CtaBand
-    title="Primeiro escuto. Depois indico."
+    title="Comece pela conversa."
     text="Conte o momento que você está vivendo e o que realmente importa na sua escolha."
     label="Conversar com Flávio Braga · (31) 99545-3541"
     href={waUrl}

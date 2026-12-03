@@ -24,6 +24,7 @@ const { title, text, label, href, external = true } = Astro.props;
       rel={external ? 'noopener noreferrer' : undefined}
     >
       {label}
+      {external && <span class="sr-only"> (abre em nova aba)</span>}
     </a>
   </div>
 </section>

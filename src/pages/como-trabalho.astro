@@ -8,26 +8,24 @@ import { whatsappUrl } from '../lib/whatsapp';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Como trabalho".
 const steps = [
-  { text: 'Entendo quem vai morar ou investir e o que realmente importa.' },
-  { text: 'Filtro o mercado e só marco visita de imóvel que faz sentido.' },
-  { text: 'Cuido da segurança jurídica e conduzo a negociação com transparência.' },
+  { text: 'Flávio entende quem vai morar ou investir e o que realmente importa.' },
+  { text: 'Faz a curadoria dos imóveis sugeridos para visita, com foco no seu perfil.' },
+  { text: 'Dá atenção ao aspecto jurídico e conduz a negociação com transparência.' },
 ];
 
 const naoFaco = [
-  'Não empurro imóvel.',
-  'Não prometo valorização.',
-  'Não uso pressão de prazo.',
-  'Não decido por você.',
+  'Não empurra imóvel.',
+  'Não promete valorização.',
 ];
 ---
 
 <BaseLayout
-  title="Como trabalho: escuta e curadoria | Flávio Braga"
-  description="Primeiro escuto, depois indico. Conheça o método de Flávio Braga para comprar ou vender imóveis em BH Centro-Sul e Nova Lima com critério e segurança jurídica."
-  crumbs={[{ name: 'Como trabalho', path: '/como-trabalho' }]}
+  title="Como Flávio trabalha: escuta e curadoria | Flávio Braga"
+  description="Primeiro a escuta, depois a indicação. Conheça o método de Flávio Braga para comprar ou vender imóveis em BH Centro-Sul e Nova Lima com critério e clareza."
+  crumbs={[{ name: 'Método', path: '/como-trabalho' }]}
 >
-  <HeroTypography compact eyebrow="Método" title="Primeiro escuto. Depois indico." />
+  <HeroTypography compact eyebrow="Método" title="Primeiro a escuta. Depois a indicação." />
   <Steps items={steps} />
-  <Audience title="O que eu não faço" items={naoFaco} />
+  <Audience title="O que Flávio não faz" items={naoFaco} />
   <CtaBand title="Conte o que você procura." label="Falar no WhatsApp" href={whatsappUrl()} />
 </BaseLayout>

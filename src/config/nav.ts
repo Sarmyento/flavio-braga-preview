@@ -2,7 +2,7 @@
 export const nav = [
   { href: '/imoveis', label: 'Imóveis' },
   { href: '/vender', label: 'Vender' },
-  { href: '/como-trabalho', label: 'Como trabalho' },
+  { href: '/como-trabalho', label: 'Método' },
   { href: '/sobre', label: 'Sobre' },
   { href: '/contato', label: 'Contato' },
 ] as const;
