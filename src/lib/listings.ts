@@ -127,12 +127,16 @@ export function getFeedMeta(): FeedMeta {
   return load().meta;
 }
 
-/** Ordem do site: maior preco primeiro. */
+/**
+ * Ordem do site: a ordem do feed, sem reordenar. O CRM entrega o feed por `updated_at DESC`
+ * (mais recente primeiro; site-feed.service.ts, fetchFeedProperties). O XML-FEED-v1 nao tem campo de data
+ * nem de origem (proprio ou comunidade): para os imoveis do Flavio virem antes dos de parceiros,
+ * o tenant dele nao deve participar da comunidade ou o CRM precisa expor a origem no feed.
+ */
 export function getListings(options?: { limit?: number; featuredOnly?: boolean; excludeSlug?: string }): Listing[] {
   let items = [...load().listings];
   if (options?.featuredOnly) items = items.filter((item) => item.featured);
   if (options?.excludeSlug) items = items.filter((item) => item.slug !== options.excludeSlug);
-  items.sort((a, b) => b.priceValue - a.priceValue);
   return options?.limit ? items.slice(0, options.limit) : items;
 }
 

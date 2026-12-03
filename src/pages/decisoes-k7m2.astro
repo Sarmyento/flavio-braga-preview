@@ -22,6 +22,18 @@ type Pergunta = {
   email?: boolean;
 };
 
+/** Bloco informativo (sem resposta): explica uma decisao ja tomada ou um passo a passo. */
+type Nota = {
+  tipo: 'nota';
+  titulo: string;
+  paragrafos?: string[];
+  passos?: string[];
+  depois?: string[];
+  link?: { href: string; rotulo: string };
+};
+
+type Item = Pergunta | Nota;
+
 const parte1: Pergunta[] = [
   { id: 'anos', tipo: 'texto', rotulo: 'Há quantos anos você trabalha com imóveis?', curto: 'Anos de atuação' },
   {
@@ -74,13 +86,14 @@ const parte1: Pergunta[] = [
   },
 ];
 
-const parte2: Pergunta[] = [
+const parte2: Item[] = [
   {
-    id: 'relogio',
-    tipo: 'texto',
-    rotulo: 'Qual é o modelo do relógio que você quer nas fotos?',
-    curto: 'Modelo do relógio',
-    dica: 'Ficou combinado o Emporio Armani AR0508. Confirme ou corrija.',
+    tipo: 'nota',
+    titulo: 'Os imóveis que aparecem primeiro',
+    paragrafos: [
+      'Os imóveis do seu cadastro aparecem no site, e os seus próprios vêm primeiro, do mais recente para o mais antigo. Você não precisa listar nada aqui.',
+      'Para cada imóvel, as fotos, os dados e a autorização do proprietário continuam necessários antes de publicar.',
+    ],
   },
   {
     id: 'arquivos',
@@ -95,24 +108,44 @@ const parte2: Pergunta[] = [
     ],
   },
   {
-    id: 'imoveis',
-    tipo: 'area',
-    rotulo: 'Quais imóveis você quer no site primeiro?',
-    curto: 'Imóveis para o site',
-    dica: 'Código ou nome, bairro e tipo. As fotos e a autorização do proprietário você manda na conversa.',
+    tipo: 'nota',
+    titulo: 'O domínio do site',
+    paragrafos: [
+      'O endereço flaviobragaimoveis.com.br está registrado, por enquanto, em nome de quem monta o site, para não atrasar o trabalho.',
+      'Ele será transferido para você, que passa a ser o titular. Quando chegar a hora, avisamos pelo WhatsApp e orientamos cada passo. Você não precisa fazer nada agora.',
+    ],
   },
   {
-    id: 'dominio',
-    tipo: 'texto',
-    rotulo: 'Onde o domínio flaviobragaimoveis.com.br está registrado e em nome de quem?',
-    curto: 'Registro do domínio',
+    tipo: 'nota',
+    titulo: 'Como criar a sua conta na Cloudflare',
+    paragrafos: [
+      'A Cloudflare é o serviço que coloca o site no ar, com cadeado de segurança (HTTPS) e carregamento rápido. A conta fica no seu nome e o plano gratuito é suficiente para o seu site.',
+    ],
+    passos: [
+      'Abra a página de cadastro da Cloudflare (botão abaixo).',
+      'Informe um e-mail que só você acessa, de preferência o da sua empresa, e crie uma senha forte. Guarde a senha em um gerenciador de senhas e não a envie para ninguém, nem para nós.',
+      'A Cloudflare manda uma mensagem de confirmação para esse e-mail. Abra e clique no link de verificação.',
+      'Se ela pedir um plano, escolha o Free (gratuito).',
+      'Com a conta aberta, convide o administrador do site: no painel, abra "Manage Account" (Gerenciar conta), depois "Members" (Membros) e clique em "Invite" (Convidar).',
+      'Informe o e-mail do administrador que enviaremos pelo WhatsApp, escolha a permissão "Administrator" e envie o convite.',
+      'Avise pelo WhatsApp que o convite foi enviado. Nós confirmamos o recebimento.',
+    ],
+    depois: [
+      'Por que assim: o site é publicado na sua conta, então o acesso é seu. Se um dia a parceria acabar, o site continua com você.',
+      'O que fica por sua conta: o e-mail e a senha da conta. O que pedimos de você: só o convite de administrador.',
+    ],
+    link: { href: 'https://dash.cloudflare.com/sign-up', rotulo: 'Abrir o cadastro da Cloudflare' },
   },
   {
     id: 'cloudflare',
     tipo: 'opcao',
-    rotulo: 'Você consegue criar uma conta na Cloudflare, com orientação, e convidar o administrador do site?',
+    rotulo: 'Em que ponto você está com a conta na Cloudflare?',
     curto: 'Conta na Cloudflare',
-    opcoes: ['Sim', 'Preciso de orientação passo a passo'],
+    opcoes: [
+      'Já tenho conta e vou enviar o convite',
+      'Vou criar agora, pelo passo a passo',
+      'Preciso de ajuda para criar',
+    ],
   },
 ];
 
@@ -138,8 +171,8 @@ const partes = [
   },
   {
     n: '2',
-    titulo: 'Fotos, imóveis e publicação',
-    texto: 'O que é preciso para as fotos, para os primeiros imóveis e para colocar o site no ar.',
+    titulo: 'Imóveis, fotos e publicação',
+    texto: 'Como os imóveis aparecem, o que é preciso para as fotos e como a conta para colocar o site no ar é criada.',
     perguntas: parte2,
   },
   {
@@ -192,7 +225,26 @@ const partes = [
               <h2 id={`parte-${parte.n}-titulo`}>{parte.titulo}</h2>
               <p class="parte__texto">{parte.texto}</p>
 
-              {parte.perguntas.map((q) => (
+              {(parte.perguntas as Item[]).map((q) => q.tipo === 'nota' ? (
+                <aside class="nota">
+                  <h3>{q.titulo}</h3>
+                  {q.paragrafos?.map((p) => <p>{p}</p>)}
+                  {q.passos && (
+                    <ol>
+                      {q.passos.map((passo) => <li>{passo}</li>)}
+                    </ol>
+                  )}
+                  {q.link && (
+                    <p>
+                      <a class="btn btn-secondary" href={q.link.href} target="_blank" rel="noopener noreferrer">
+                        {q.link.rotulo}
+                        <span class="sr-only"> (abre em nova aba)</span>
+                      </a>
+                    </p>
+                  )}
+                  {q.depois?.map((p) => <p class="nota__depois">{p}</p>)}
+                </aside>
+              ) : (
                 <div class="q" data-q={q.id} data-curto={q.curto}>
                   {q.tipo === 'texto' && (
                     <>
@@ -276,7 +328,7 @@ const partes = [
   const LIMITE_URL = 6000;
   const NOMES: Record<string, string> = {
     '1': 'Sobre o trabalho',
-    '2': 'Fotos, imóveis e publicação',
+    '2': 'Fotos e publicação',
     '3': 'Dados do contrato',
   };
 
@@ -477,6 +529,35 @@ const partes = [
 
   .parte__texto {
     margin: 0;
+    color: var(--ardosia);
+  }
+
+  .nota {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--linho, #f5f1e8);
+    border-left: 4px solid var(--hortensia, #7e9ec2);
+    border-radius: var(--radius-md);
+  }
+
+  .nota h3 {
+    margin: 0;
+  }
+
+  .nota p {
+    margin: 0;
+  }
+
+  .nota ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .nota__depois {
+    font-size: var(--text-small);
     color: var(--ardosia);
   }
 
