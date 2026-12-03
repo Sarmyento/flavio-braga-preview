@@ -130,8 +130,9 @@ export function getFeedMeta(): FeedMeta {
 /**
  * Ordem do site: a ordem do feed, sem reordenar. O CRM entrega o feed por `updated_at DESC`
  * (mais recente primeiro; site-feed.service.ts, fetchFeedProperties). O XML-FEED-v1 nao tem campo de data
- * nem de origem (proprio ou comunidade): para os imoveis do Flavio virem antes dos de parceiros,
- * o tenant dele nao deve participar da comunidade ou o CRM precisa expor a origem no feed.
+ * nem de origem (proprio ou comunidade). Decisao (02/12/2026): o Flavio participa da comunidade e os imoveis
+ * dele tem prioridade. O site nao reordena: quem garante "proprios primeiro" e o CRM, ordenando o feed por
+ * origem e depois por updated_at DESC (pendente no CRM; ate la a ordem do feed mistura os dois grupos).
  */
 export function getListings(options?: { limit?: number; featuredOnly?: boolean; excludeSlug?: string }): Listing[] {
   let items = [...load().listings];
