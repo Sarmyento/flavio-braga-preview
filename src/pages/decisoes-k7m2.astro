@@ -1,0 +1,555 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypography from '../components/sections/HeroTypography.astro';
+
+/**
+ * PAGINA PROVISORIA de decisoes: o Flavio responde as perguntas que faltam para fechar o site.
+ * - Fora do menu, do rodape, do sitemap e do llms.txt; sempre noindex; endereco com sufixo nao listado.
+ * - Nao grava nada em servidor: monta a mensagem e abre o WhatsApp (mesmo principio do formulario de contato).
+ * - Partes 1 e 2 ficam salvas so no navegador de quem preenche; a parte 3 (dados do contrato) nunca e salva.
+ * - data-golive-blocker: o check:seo reprova o go-live enquanto esta pagina existir. Remover antes de publicar.
+ * Perguntas: projetos/flavio-braga-site/perguntas-ao-flavio.md
+ */
+const DESTINO = '5531999539658';
+
+type Pergunta = {
+  id: string;
+  tipo: 'texto' | 'area' | 'opcao' | 'varios';
+  rotulo: string;
+  curto: string;
+  dica?: string;
+  opcoes?: string[];
+  email?: boolean;
+};
+
+const parte1: Pergunta[] = [
+  { id: 'anos', tipo: 'texto', rotulo: 'Há quantos anos você trabalha com imóveis?', curto: 'Anos de atuação' },
+  {
+    id: 'formacao',
+    tipo: 'area',
+    rotulo: 'Que formação ou experiência você quer mostrar no site?',
+    curto: 'Formação e experiência',
+    dica: 'Cursos, cargos anteriores, tipos de negócio que você já fez.',
+  },
+  {
+    id: 'regiao',
+    tipo: 'area',
+    rotulo: 'Em quais bairros e tipos de imóvel você mais atua?',
+    curto: 'Bairros e tipos de imóvel',
+  },
+  {
+    id: 'whats',
+    tipo: 'opcao',
+    rotulo: 'Você responde pessoalmente as mensagens do WhatsApp do site?',
+    curto: 'Responde o WhatsApp pessoalmente',
+    opcoes: ['Sim, pessoalmente', 'Às vezes eu, às vezes alguém da equipe', 'Não, responde outra pessoa'],
+  },
+  {
+    id: 'discricao',
+    tipo: 'area',
+    rotulo: 'Na prática, o que você faz para vender um imóvel com discrição?',
+    curto: 'Como a discrição funciona',
+    dica: 'Por exemplo: sem placa, sem anúncio aberto, só mostra para quem tem perfil. Conte do seu jeito.',
+  },
+  {
+    id: 'autorizacao',
+    tipo: 'opcao',
+    rotulo: 'Você só divulga um imóvel com a autorização por escrito do proprietário?',
+    curto: 'Divulga só com autorização por escrito',
+    opcoes: ['Sim, sempre', 'Depende do caso', 'Não'],
+  },
+  {
+    id: 'investidores',
+    tipo: 'area',
+    rotulo: 'O que você oferece a quem quer investir em imóveis?',
+    curto: 'Oferta a investidores',
+    dica: 'Por exemplo: análise de rentabilidade, busca de oportunidades, acompanhamento.',
+  },
+  {
+    id: 'depoimentos',
+    tipo: 'area',
+    rotulo: 'Algum cliente aceita ser citado, ou há um caso que você possa contar sem identificar ninguém?',
+    curto: 'Depoimentos ou casos',
+    dica: 'Se citar o nome de um cliente, confirme que ele autorizou.',
+  },
+];
+
+const parte2: Pergunta[] = [
+  {
+    id: 'relogio',
+    tipo: 'texto',
+    rotulo: 'Qual é o modelo do relógio que você quer nas fotos?',
+    curto: 'Modelo do relógio',
+    dica: 'Ficou combinado o Emporio Armani AR0508. Confirme ou corrija.',
+  },
+  {
+    id: 'arquivos',
+    tipo: 'varios',
+    rotulo: 'Quais arquivos você já tem?',
+    curto: 'Arquivos que já tem',
+    dica: 'Os arquivos você envia depois, direto na conversa do WhatsApp. Esta página não recebe arquivos.',
+    opcoes: [
+      'Foto nítida e grande, de rosto e meio corpo, em fundo claro',
+      'Logo em vetor (.ai, .svg ou .pdf)',
+      'Logo dourada para fundo escuro',
+    ],
+  },
+  {
+    id: 'imoveis',
+    tipo: 'area',
+    rotulo: 'Quais imóveis você quer no site primeiro?',
+    curto: 'Imóveis para o site',
+    dica: 'Código ou nome, bairro e tipo. As fotos e a autorização do proprietário você manda na conversa.',
+  },
+  {
+    id: 'dominio',
+    tipo: 'texto',
+    rotulo: 'Onde o domínio flaviobragaimoveis.com.br está registrado e em nome de quem?',
+    curto: 'Registro do domínio',
+  },
+  {
+    id: 'cloudflare',
+    tipo: 'opcao',
+    rotulo: 'Você consegue criar uma conta na Cloudflare, com orientação, e convidar o administrador do site?',
+    curto: 'Conta na Cloudflare',
+    opcoes: ['Sim', 'Preciso de orientação passo a passo'],
+  },
+];
+
+const parte3: Pergunta[] = [
+  { id: 'nome', tipo: 'texto', rotulo: 'Nome completo ou razão social', curto: 'Nome ou razão social' },
+  { id: 'documento', tipo: 'texto', rotulo: 'CPF ou CNPJ', curto: 'CPF ou CNPJ' },
+  { id: 'endereco', tipo: 'texto', rotulo: 'Endereço completo', curto: 'Endereço' },
+  {
+    id: 'email_titular',
+    tipo: 'texto',
+    email: true,
+    rotulo: 'Qual e-mail pode receber pedidos de clientes sobre os dados pessoais deles?',
+    curto: 'E-mail para pedidos sobre dados pessoais',
+  },
+];
+
+const partes = [
+  {
+    n: '1',
+    titulo: 'Sobre você e o seu trabalho',
+    texto: 'Estas respostas deixam o site mais convincente e mais fiel ao que você faz de verdade.',
+    perguntas: parte1,
+  },
+  {
+    n: '2',
+    titulo: 'Fotos, imóveis e publicação',
+    texto: 'O que é preciso para as fotos, para os primeiros imóveis e para colocar o site no ar.',
+    perguntas: parte2,
+  },
+  {
+    n: '3',
+    titulo: 'Dados para o contrato e a política de privacidade',
+    texto:
+      'Vão em uma mensagem separada. Esta página não guarda estes dados: depois de enviar, eles ficam só na sua conversa do WhatsApp.',
+    perguntas: parte3,
+  },
+];
+---
+
+<BaseLayout
+  noindex
+  title="Perguntas para o seu site | Flávio Braga"
+  description="Página provisória para Flávio Braga responder as perguntas que faltam para concluir o site e enviar as respostas pelo WhatsApp. Não é uma página pública."
+  crumbs={[{ name: 'Perguntas para o site', path: '/decisoes-k7m2' }]}
+  bare
+>
+  <div data-golive-blocker="pagina-provisoria-de-decisoes">
+    <HeroTypography
+      compact
+      eyebrow="Página provisória"
+      title="Perguntas para o seu site"
+      subtitle="Responda do seu jeito, pode ser em poucas palavras. Nada precisa ficar perfeito."
+    />
+
+    <section class="section">
+      <div class="container intro">
+        <h2>Como funciona</h2>
+        <ol>
+          <li>Preencha o que souber. O que ficar em branco não é enviado.</li>
+          <li>
+            Aperte <strong>Enviar esta parte pelo WhatsApp</strong>. O WhatsApp abre com o texto pronto e você só confirma o envio.
+          </li>
+          <li>
+            As partes 1 e 2 ficam salvas só neste aparelho, para você continuar depois. A parte 3 nunca é salva.
+          </li>
+          <li>Esta página não envia nada para nenhum servidor e sai do ar antes da publicação do site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <form id="decisoes" class="decisoes" data-destino={DESTINO} novalidate>
+      {
+        partes.map((parte) => (
+          <section class="section parte" aria-labelledby={`parte-${parte.n}-titulo`} data-parte={parte.n}>
+            <div class="container">
+              <p class="eyebrow">Parte {parte.n} de 3</p>
+              <h2 id={`parte-${parte.n}-titulo`}>{parte.titulo}</h2>
+              <p class="parte__texto">{parte.texto}</p>
+
+              {parte.perguntas.map((q) => (
+                <div class="q" data-q={q.id} data-curto={q.curto}>
+                  {q.tipo === 'texto' && (
+                    <>
+                      <label for={`q-${q.id}`}>{q.rotulo}</label>
+                      {q.dica && <p class="q__dica" id={`dica-${q.id}`}>{q.dica}</p>}
+                      <input
+                        id={`q-${q.id}`}
+                        name={q.id}
+                        type={q.email ? 'email' : 'text'}
+                        autocomplete="off"
+                        aria-describedby={q.dica ? `dica-${q.id}` : undefined}
+                      />
+                    </>
+                  )}
+                  {q.tipo === 'area' && (
+                    <>
+                      <label for={`q-${q.id}`}>{q.rotulo}</label>
+                      {q.dica && <p class="q__dica" id={`dica-${q.id}`}>{q.dica}</p>}
+                      <textarea
+                        id={`q-${q.id}`}
+                        name={q.id}
+                        rows="4"
+                        aria-describedby={q.dica ? `dica-${q.id}` : undefined}
+                      />
+                    </>
+                  )}
+                  {(q.tipo === 'opcao' || q.tipo === 'varios') && (
+                    <fieldset>
+                      <legend>{q.rotulo}</legend>
+                      {q.dica && <p class="q__dica">{q.dica}</p>}
+                      {q.opcoes?.map((op, i) => (
+                        <label class="opcao" for={`q-${q.id}-${i}`}>
+                          <input
+                            id={`q-${q.id}-${i}`}
+                            name={q.id}
+                            type={q.tipo === 'opcao' ? 'radio' : 'checkbox'}
+                            value={op}
+                          />
+                          <span>{op}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+                </div>
+              ))}
+
+              <div class="acoes">
+                <button type="button" class="btn btn-primary" data-acao="enviar" data-parte={parte.n}>
+                  Enviar esta parte pelo WhatsApp
+                </button>
+                <button type="button" class="btn btn-secondary" data-acao="copiar" data-parte={parte.n}>
+                  Copiar o texto
+                </button>
+              </div>
+              <p class="status" id={`status-${parte.n}`} role="status" aria-live="polite" />
+            </div>
+          </section>
+        ))
+      }
+
+      <section class="section">
+        <div class="container">
+          <button type="button" class="btn btn-secondary" id="limpar">Apagar o que está salvo neste aparelho</button>
+        </div>
+      </section>
+    </form>
+
+    <noscript>
+      <section class="section">
+        <div class="container">
+          <p>Esta página precisa de JavaScript para montar a mensagem. Se não conseguir usar, responda direto na conversa do WhatsApp.</p>
+        </div>
+      </section>
+    </noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('decisoes') as HTMLFormElement | null;
+  const KEY = 'flavio-decisoes-v1';
+  const LIMITE_URL = 6000;
+  const NOMES: Record<string, string> = {
+    '1': 'Sobre o trabalho',
+    '2': 'Fotos, imóveis e publicação',
+    '3': 'Dados do contrato',
+  };
+
+  if (form) {
+    const destino = form.dataset.destino ?? '';
+
+    const campos = (parte: string) =>
+      [...form.querySelectorAll<HTMLElement>(`.parte[data-parte="${parte}"] .q`)];
+
+    function respostaDe(q: HTMLElement): string {
+      const entradas = [...q.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+      if (!entradas.length) return '';
+      const primeira = entradas[0];
+      if (primeira.type === 'radio' || primeira.type === 'checkbox') {
+        return entradas
+          .filter((e) => (e as HTMLInputElement).checked)
+          .map((e) => e.value)
+          .join('; ');
+      }
+      return primeira.value.trim();
+    }
+
+    function montar(parte: string): string | null {
+      const linhas: string[] = [];
+      let n = 0;
+      for (const q of campos(parte)) {
+        const r = respostaDe(q);
+        if (!r) continue;
+        n += 1;
+        linhas.push(`${n}. ${q.dataset.curto}: ${r}`);
+      }
+      if (!linhas.length) return null;
+      return `Respostas do Flávio, parte ${parte} de 3 (${NOMES[parte]}):\n\n${linhas.join('\n')}`;
+    }
+
+    function aviso(parte: string, texto: string, link?: { href: string; rotulo: string }) {
+      const el = document.getElementById(`status-${parte}`);
+      if (!el) return;
+      el.textContent = texto;
+      if (link) {
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = link.rotulo;
+        const aviso = document.createElement('span');
+        aviso.className = 'sr-only';
+        aviso.textContent = ' (abre em nova aba)';
+        el.append(' ', a, aviso);
+      }
+    }
+
+    // Rascunho: partes 1 e 2 apenas (a parte 3 tem dados pessoais e nunca e salva)
+    function salvar() {
+      const dados: Record<string, string | string[]> = {};
+      for (const parte of ['1', '2']) {
+        for (const q of campos(parte)) {
+          const entradas = [...q.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+          const primeira = entradas[0];
+          if (!primeira) continue;
+          if (primeira.type === 'radio' || primeira.type === 'checkbox') {
+            dados[q.dataset.q!] = entradas.filter((e) => (e as HTMLInputElement).checked).map((e) => e.value);
+          } else {
+            dados[q.dataset.q!] = primeira.value;
+          }
+        }
+      }
+      try {
+        localStorage.setItem(KEY, JSON.stringify(dados));
+      } catch {
+        // armazenamento indisponivel: segue sem rascunho
+      }
+    }
+
+    function restaurar() {
+      let dados: Record<string, string | string[]> = {};
+      try {
+        dados = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      } catch {
+        return;
+      }
+      for (const parte of ['1', '2']) {
+        for (const q of campos(parte)) {
+          const valor = dados[q.dataset.q!];
+          if (valor === undefined) continue;
+          const entradas = [...q.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+          for (const e of entradas) {
+            if (e.type === 'radio' || e.type === 'checkbox') {
+              (e as HTMLInputElement).checked = Array.isArray(valor) && valor.includes(e.value);
+            } else if (typeof valor === 'string') {
+              e.value = valor;
+            }
+          }
+        }
+      }
+    }
+
+    restaurar();
+    form.addEventListener('input', salvar);
+    form.addEventListener('change', salvar);
+
+    async function copiar(texto: string): Promise<boolean> {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        area.remove();
+        return ok;
+      }
+    }
+
+    form.querySelectorAll<HTMLButtonElement>('button[data-acao]').forEach((botao) => {
+      botao.addEventListener('click', async () => {
+        const parte = botao.dataset.parte ?? '';
+        const texto = montar(parte);
+        if (!texto) {
+          aviso(parte, 'Preencha ao menos uma resposta desta parte para poder enviar.');
+          return;
+        }
+        const conversa = `https://wa.me/${destino}`;
+        if (botao.dataset.acao === 'copiar') {
+          const ok = await copiar(texto);
+          aviso(
+            parte,
+            ok ? 'Texto copiado. Cole na conversa do WhatsApp: ' : 'Não foi possível copiar sozinho. Selecione o texto e copie, depois abra a conversa: ',
+            { href: conversa, rotulo: 'abrir a conversa' },
+          );
+          return;
+        }
+        const url = `${conversa}?text=${encodeURIComponent(texto)}`;
+        if (url.length > LIMITE_URL) {
+          aviso(parte, 'O texto ficou grande para abrir direto. Use "Copiar o texto" e cole na conversa: ', {
+            href: conversa,
+            rotulo: 'abrir a conversa',
+          });
+          return;
+        }
+        // Evita envio duplo por clique repetido
+        botao.disabled = true;
+        window.setTimeout(() => {
+          botao.disabled = false;
+        }, 3000);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        aviso(parte, 'Abrindo o WhatsApp com as suas respostas. Se não abrir, use o link: ', {
+          href: url,
+          rotulo: 'abrir o WhatsApp',
+        });
+      });
+    });
+
+    document.getElementById('limpar')?.addEventListener('click', () => {
+      if (!window.confirm('Apagar as respostas salvas neste aparelho e limpar os campos?')) return;
+      try {
+        localStorage.removeItem(KEY);
+      } catch {
+        // sem armazenamento
+      }
+      form.reset();
+      for (const parte of ['1', '2', '3']) aviso(parte, '');
+    });
+  }
+</script>
+
+<style>
+  .intro {
+    max-width: 62ch;
+  }
+
+  .intro ol {
+    margin: var(--space-3) 0 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .parte {
+    border-top: 1px solid var(--hortensia-claro, #c9d5e3);
+  }
+
+  .parte .container {
+    max-width: 720px;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .parte__texto {
+    margin: 0;
+    color: var(--ardosia);
+  }
+
+  .q {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .q > label,
+  legend {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .q__dica {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--ardosia);
+  }
+
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--marinho);
+    background: var(--branco);
+    border: 1px solid var(--ardosia);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0.5rem 0;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .opcao input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    accent-color: var(--marinho);
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .status {
+    margin: 0;
+    min-height: 1.5em;
+    font-size: var(--text-small);
+  }
+</style>

@@ -25,6 +25,8 @@ interface Props {
   crumbs?: Crumb[];
   /** Mensagem pre-escrita do WhatsApp do cabecalho e do botao flutuante (padrao: mensagem geral). */
   waMessage?: string;
+  /** Pagina provisoria: sem cabecalho, rodape nem botao flutuante do WhatsApp. */
+  bare?: boolean;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
   jsonLd,
   crumbs = [],
   waMessage,
+  bare = false,
 } = Astro.props;
 
 const origin = Astro.site ?? new URL(site.domain);
@@ -90,12 +93,12 @@ const allLd = [...baseLd, ...crumbLd, ...pageLd];
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-    <Header waMessage={waMessage} />
+    {!bare && <Header waMessage={waMessage} />}
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
-    <Footer />
-    <WhatsAppFloat message={waMessage} />
+    {!bare && <Footer />}
+    {!bare && <WhatsAppFloat message={waMessage} />}
     <RevealInit />
   </body>
 </html>

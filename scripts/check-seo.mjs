@@ -148,7 +148,7 @@ if (!existsSync(sitemapIndex)) fail('/sitemap-index.xml', 'ausente');
 const sitemapFile = join(dist, 'sitemap-0.xml');
 if (existsSync(sitemapFile)) {
   const urls = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  const publicRoutes = routes.filter((r) => r.route !== '/404');
+  const publicRoutes = routes.filter((r) => r.route !== '/404' && !r.route.startsWith('/decisoes-'));
   if (urls.length !== publicRoutes.length) fail('/sitemap-0.xml', `${urls.length} URLs para ${publicRoutes.length} paginas publicas`);
   for (const u of urls) if (!u.startsWith(site)) fail('/sitemap-0.xml', `URL fora do dominio: ${u}`);
 }

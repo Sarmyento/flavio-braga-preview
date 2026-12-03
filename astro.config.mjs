@@ -28,7 +28,8 @@ if (astroStack.output === 'server' && !astroStack.cloudflare) {
 }
 
 /** @type {import('astro').AstroIntegration[]} */
-const integrations = [sitemap()];
+// Pagina provisoria de decisoes (src/pages/decisoes-*.astro): fora do sitemap
+const integrations = [sitemap({ filter: (page) => !page.includes('/decisoes-') })];
 
 if (astroStack.mdx) {
   const { default: mdx } = await import('@astrojs/mdx');
