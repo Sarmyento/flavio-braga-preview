@@ -76,22 +76,8 @@ const waUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(w
     z-index: 50;
     isolation: isolate;
     background: var(--linho);
-    border-bottom: 1px solid transparent;
-  }
-
-  /* Divisor aparece ao rolar, sem mudar a altura (nao gera deslocamento de layout) */
-  @supports (animation-timeline: scroll()) {
-    .header {
-      animation: header-border linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 80px;
-    }
-
-    @keyframes header-border {
-      to {
-        border-bottom-color: var(--hortensia-claro);
-      }
-    }
+    /* Filete fixo: separa o cabecalho das secoes da mesma cor */
+    border-bottom: 1px solid var(--dourado);
   }
 
   .header__inner {

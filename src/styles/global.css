@@ -170,7 +170,8 @@ p {
   transition:
     background var(--motion-fast) var(--ease),
     border-color var(--motion-fast) var(--ease),
-    color var(--motion-fast) var(--ease);
+    color var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
 }
 
 .btn-primary {
@@ -245,4 +246,38 @@ p {
 
 main:focus {
   outline: none;
+}
+
+/* Detalhe de linhas inspirado nas empenas da logo, para fundos lisos. Embutido no CSS: nenhuma requisicao. */
+.linhas {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' fill='none' stroke='%237F6504' stroke-opacity='0.18'%3E%3Cpath d='M0 240V120l90-70 90 70v120M70 240V90l120-90 130 100v140M130 240v-80h50v80'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -40px bottom;
+  background-size: min(46vw, 420px) auto;
+}
+
+.on-dark.linhas {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' fill='none' stroke='%23C59B43' stroke-opacity='0.22'%3E%3Cpath d='M0 240V120l90-70 90 70v120M70 240V90l120-90 130 100v140M130 240v-80h50v80'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 767px) {
+  .linhas {
+    background-size: 220px auto;
+  }
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Na faixa de publico a lista ocupa a largura toda: o desenho fica no canto do titulo, sem cruzar texto. */
+.audience.linhas {
+  background-position: right 24px top 8px;
+  background-size: 200px auto;
+}
+
+@media (max-width: 767px) {
+  .audience.linhas {
+    background-image: none;
+  }
 }

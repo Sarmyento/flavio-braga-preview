@@ -5,6 +5,7 @@ import Steps from '../components/sections/Steps.astro';
 import Audience from '../components/sections/Audience.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import { whatsappUrl } from '../lib/whatsapp';
+import flavio from '../assets/looks/flavio-l3.png';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Como trabalho".
 const steps = [
@@ -24,7 +25,12 @@ const naoFaco = [
   description="Primeiro a escuta, depois a indicação. Conheça o método de Flávio Braga para comprar ou vender imóveis em BH Centro-Sul e Nova Lima com critério e clareza."
   crumbs={[{ name: 'Método', path: '/como-trabalho' }]}
 >
-  <HeroTypography compact eyebrow="Método" title="Primeiro a escuta. Depois a indicação." />
+  <HeroTypography
+    compact
+    eyebrow="Método"
+    title="Primeiro a escuta. Depois a indicação."
+    foto={{ src: flavio, alt: 'Flávio Braga em uma varanda ao entardecer' }}
+  />
   <Steps items={steps} />
   <Audience title="O que Flávio não faz" items={naoFaco} />
   <CtaBand title="Conte o que você procura." label="Falar no WhatsApp" href={whatsappUrl()} />

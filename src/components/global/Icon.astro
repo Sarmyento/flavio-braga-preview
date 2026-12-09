@@ -1,0 +1,51 @@
+---
+/** Icones proprios em traco fino (mesmo desenho linear da logo). Embutidos no HTML: nenhuma requisicao. */
+const paths = {
+  escudo: '<path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.500-1.5 7.5-4.5 7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/>',
+  lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 11.500v-1.500l3-2.5 3 2.500v1.5"/>',
+  cadeado: '<path d="M5 10.500h14v10H5zM8 10.500V7a4 4 0 0 1 8 0v3.5M12 14.500v2.5"/>',
+  dialogo: '<path d="M3.5 4.500h12v9h-7l-3 3v-3h-2zM18 9h2.500v8h-2v2.5L16 17h-5"/>',
+  casa: '<path d="M3 11 12 3.500 21 11M5.500 9.500V20.500h13V9.500M10 20.500v-6h4v6"/>',
+  predio: '<path d="M3.500 20.500h17M6 20.500V8l6-4.500L18 8v12.5M10 11h4M10 14.500h4"/>',
+  grafico: '<path d="M3.500 20.500h17M6.500 20.500v-6M12 20.500v-10M17.500 20.500v-14M4 9.500l6-4.500 4 2 6-4"/>',
+  chave: '<circle cx="7.500" cy="12" r="4"/><path d="M11.500 12H21M18 12v3.500M15 12v2.5"/>',
+  telefone: '<path d="M5 3.500h4l2 5-2.500 1.500a12 12 0 0 0 5.500 5.5l1.500-2.500 5 2v4c0 1-1 1.500-2 1.500C10 20.500 3.500 14 3.500 5.500c0-1 .5-2 1.5-2z"/>',
+  email: '<path d="M3.500 5.500h17v13h-17zM3.500 7l8.500 6.500L20.500 7"/>',
+  instagram: '<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+  mapa: '<path d="M12 21c-4.500-4.500-7-8-7-11a7 7 0 0 1 14 0c0 3-2.500 6.500-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  area: '<path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/>',
+  cama: '<path d="M3 19.500V6M3 15.500h18v4M3 11.500h18v4M7 11.500v-3h6v3"/>',
+  chuveiro: '<path d="M5 21V6a3 3 0 0 1 6 0M8 9h6M9 12.500v1M12 12.500v3M15 12.500v1M10.500 17v1M13.500 18v1"/>',
+  carro: '<path d="M4 17.500v-5L6 7h12l2 5.500v5zM4 12.500h16M7 17.500V20M17 17.500V20M7.500 15h.01M16.500 15h.01"/>',
+};
+
+export type IconName = keyof typeof paths;
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 24 } = Astro.props;
+---
+
+<svg
+  class="icon"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={paths[name]}
+/>
+
+<style is:global>
+  .icon {
+    flex: none;
+  }
+</style>

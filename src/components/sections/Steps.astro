@@ -19,7 +19,7 @@ const { title, items, dark = false } = Astro.props;
     <ol class="steps">
       {
         items.map((item, i) => (
-          <li class="step reveal">
+          <li class="step reveal" style={`--i:${i}`}>
             <span class="step__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {item.title && <h3>{item.title}</h3>}
             <p>{item.text}</p>

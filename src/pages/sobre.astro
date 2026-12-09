@@ -5,6 +5,8 @@ import Audience from '../components/sections/Audience.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import { site } from '../config/site';
 import { whatsappUrl } from '../lib/whatsapp';
+import RetratoFlavio from '../components/sections/RetratoFlavio.astro';
+import flavio from '../assets/looks/flavio-l1.png';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Sobre". Sem historico, numeros ou premios (briefing nao traz).
 const regiao = [
@@ -32,10 +34,7 @@ const regiao = [
           é jurídico e construtivo, e escuta antes de sugerir.
         </p>
       </div>
-      {/* Espaco da foto: entra o look aprovado (ou foto real). Pendencia do go-live. */}
-      <div class="about__photo reveal" data-golive-blocker="foto-do-flavio" role="img" aria-label="Espaço reservado para a foto do Flávio Braga">
-        <span class="mono">Foto do Flávio (a receber)</span>
-      </div>
+      <RetratoFlavio src={flavio} alt="Flávio Braga, de blazer azul marinho e camisa branca" />
     </div>
   </section>
 
@@ -53,18 +52,6 @@ const regiao = [
   .about__text p {
     font-size: 1.1875rem;
     line-height: 1.7;
-  }
-
-  .about__photo {
-    aspect-ratio: 4 / 5;
-    display: grid;
-    place-items: center;
-    background: var(--nevoa);
-    border: 1px solid var(--hortensia-claro);
-    color: var(--ardosia);
-    font-size: var(--text-small);
-    text-align: center;
-    padding: var(--space-3);
   }
 
   @media (min-width: 900px) {

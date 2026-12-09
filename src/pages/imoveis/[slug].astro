@@ -1,4 +1,6 @@
 ---
+import Icon from '../../components/global/Icon.astro';
+import type { IconName } from '../../components/global/Icon.astro';
 import { withBase } from '../../lib/url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListingGallery from '../../components/listings/ListingGallery.astro';
@@ -29,6 +31,15 @@ const related = getRelatedListings(listing, 3);
 const paragraphs = descriptionParagraphs(listing);
 const wa = whatsappUrl(whatsappMessages.imovel(listing.id, listing.title));
 const root = (Astro.site ?? new URL(site.domain)).href.replace(/\/$/, '');
+
+const icones: Record<string, IconName> = {
+  Bairro: 'mapa',
+  Cidade: 'mapa',
+  Quartos: 'cama',
+  'Suítes': 'chuveiro',
+  'Área': 'area',
+  Vagas: 'carro',
+};
 
 const ficha = [
   ['Tipo', listing.type],
@@ -82,7 +93,10 @@ const ficha = [
             {
               ficha.map(([term, value]) => (
                 <div>
-                  <dt>{term}</dt>
+                  <dt>
+                    {icones[term] && <Icon name={icones[term]} size={18} />}
+                    {term}
+                  </dt>
                   <dd class={term === 'Código' || term === 'Área' ? 'mono' : undefined}>{value}</dd>
                 </div>
               ))
@@ -202,6 +216,9 @@ const ficha = [
   }
 
   .ficha dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
     color: var(--ardosia);
   }
 

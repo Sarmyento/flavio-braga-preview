@@ -1,25 +1,41 @@
 ---
+import Icon from '../global/Icon.astro';
+import type { IconName } from '../global/Icon.astro';
+
 interface Props {
   title: string;
-  items: string[];
+  items: (string | { icon: IconName; text: string })[];
 }
 
 const { title, items } = Astro.props;
 ---
 
-<section class="section audience">
+<section class="section audience linhas">
   <div class="container">
     <span class="filete" aria-hidden="true"></span>
     <h2>{title}</h2>
     <ul class="audience__list">
-      {items.map((item) => <li class="reveal">{item}</li>)}
+      {
+        items.map((item, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            {typeof item === 'string' ? (
+              item
+            ) : (
+              <>
+                <Icon name={item.icon} size={28} />
+                <span>{item.text}</span>
+              </>
+            )}
+          </li>
+        ))
+      }
     </ul>
   </div>
 </section>
 
 <style>
   .audience {
-    background: var(--nevoa);
+    background-color: var(--nevoa);
   }
 
   .audience__list {
@@ -36,6 +52,12 @@ const { title, items } = Astro.props;
     max-width: 38ch;
     font-size: 1.125rem;
     line-height: 1.55;
+  }
+
+  .audience__list li :global(.icon) {
+    display: block;
+    color: var(--bronze);
+    margin-bottom: var(--space-1);
   }
 
   @media (min-width: 768px) {

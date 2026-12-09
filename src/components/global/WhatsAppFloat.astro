@@ -22,6 +22,25 @@ const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(mes
   </svg>
 </a>
 
+<script>
+  const botao = document.querySelector<HTMLElement>('.wa-float');
+  const alvos = document.querySelectorAll('[data-sem-botao]');
+  if (botao && alvos.length && 'IntersectionObserver' in window) {
+    const cobertos = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? cobertos.add(e.target) : cobertos.delete(e.target)));
+        botao.dataset.estado = cobertos.size ? 'oculto' : 'visivel';
+      },
+      // So a faixa de baixo da tela, onde o botao fica
+      { rootMargin: '-80% 0px 0px 0px' },
+    );
+    alvos.forEach((el) => observer.observe(el));
+  } else if (botao) {
+    botao.dataset.estado = 'visivel';
+  }
+</script>
+
 <style>
   .wa-float {
     position: fixed;
@@ -43,6 +62,11 @@ const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(mes
   /* Menu mobile aberto: o botao nao pode cobrir o menu */
   :global(body:has(.header[data-menu='open'])) .wa-float {
     display: none;
+  }
+
+  /* Com foto ou hero na pagina, espera o script decidir (evita piscar sobre a imagem) */
+  :global(html.js body:has([data-sem-botao])) .wa-float:not([data-estado='visivel']) {
+    visibility: hidden;
   }
 
   .wa-float:hover {

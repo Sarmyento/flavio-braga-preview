@@ -1,13 +1,14 @@
-/* Movimento discreto (design-system/MASTER.md, secao 5).
-   So opacidade e deslocamento de 12 px, uma vez por elemento. Nada no hero nem no LCP. */
+/* Movimento (design-system/MASTER.md, secao 5).
+   Ao rolar: opacidade e deslocamento, uma vez por elemento, em sequencia (--i). No hero a entrada e propria
+   (HeroRotator) e o titulo nunca comeca escondido. */
 
 /* Sem JavaScript (sem a classe .js) o conteudo fica sempre visivel */
 html.js .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(20px);
   transition:
-    opacity var(--motion-base) var(--ease),
-    transform var(--motion-base) var(--ease);
+    opacity 0.6s var(--ease) calc(var(--i, 0) * 110ms),
+    transform 0.6s var(--ease) calc(var(--i, 0) * 110ms);
 }
 
 html.js .reveal.is-visible {
@@ -47,9 +48,5 @@ html.js .reveal.reveal--now {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .header {
-    animation: none !important;
   }
 }

@@ -2,8 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTypography from '../components/sections/HeroTypography.astro';
 import WhatsAppForm from '../components/forms/WhatsAppForm.astro';
+import Icon from '../components/global/Icon.astro';
 import { site } from '../config/site';
 import { whatsappUrl } from '../lib/whatsapp';
+import flavio from '../assets/looks/flavio-l2.png';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Contato".
 const waUrl = whatsappUrl();
@@ -17,6 +19,7 @@ const waUrl = whatsappUrl();
   <HeroTypography
     compact
     title="Fale com Flávio Braga."
+    foto={{ src: flavio, alt: 'Flávio Braga, de terno cinza' }}
     subtitle="Conte o que você procura ou o imóvel que deseja vender."
   />
 
@@ -36,21 +39,21 @@ const waUrl = whatsappUrl();
         <h2>Contato direto</h2>
         <ul>
           <li>
-            <span class="label">WhatsApp</span>
+            <span class="label"><Icon name="telefone" size={18} />WhatsApp</span>
             <a href={waUrl} target="_blank" rel="noopener noreferrer"><span class="mono">{site.contact.phone}</span><span class="sr-only"> (abre em nova aba)</span></a>
           </li>
           <li>
-            <span class="label">E-mail</span>
+            <span class="label"><Icon name="email" size={18} />E-mail</span>
             <!--email_off-->
             <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
             <!--email_on-->
           </li>
           <li>
-            <span class="label">Instagram</span>
+            <span class="label"><Icon name="instagram" size={18} />Instagram</span>
             <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">@flaviobragaimoveis<span class="sr-only"> (abre em nova aba)</span></a>
           </li>
           <li>
-            <span class="label">Atendimento</span>
+            <span class="label"><Icon name="mapa" size={18} />Atendimento</span>
             <span>BH Centro-Sul e Nova Lima</span>
           </li>
         </ul>
@@ -90,6 +93,9 @@ const waUrl = whatsappUrl();
   }
 
   .label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.14em;

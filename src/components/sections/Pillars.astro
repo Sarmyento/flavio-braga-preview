@@ -1,5 +1,9 @@
 ---
+import Icon from '../global/Icon.astro';
+import type { IconName } from '../global/Icon.astro';
+
 interface Item {
+  icon?: IconName;
   title: string;
   text: string;
 }
@@ -17,8 +21,9 @@ const { title, items } = Astro.props;
     <h2 class="pillars__title">{title}</h2>
     <ul class="pillars">
       {
-        items.map((item) => (
-          <li class="pillar reveal">
+        items.map((item, i) => (
+          <li class="pillar reveal" style={`--i:${i}`}>
+            {item.icon && <Icon name={item.icon} size={32} />}
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </li>
@@ -45,6 +50,15 @@ const { title, items } = Astro.props;
   .pillar {
     padding-top: var(--space-3);
     border-top: 1px solid var(--hortensia-claro);
+  }
+
+  .pillar :global(.icon) {
+    color: var(--bronze);
+    margin-bottom: var(--space-2);
+  }
+
+  .pillar:hover {
+    border-top-color: var(--dourado);
   }
 
   .pillar h3 {

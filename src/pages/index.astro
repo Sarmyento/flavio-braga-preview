@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroTypography from '../components/sections/HeroTypography.astro';
+import HeroRotator from '../components/sections/HeroRotator.astro';
 import Pillars from '../components/sections/Pillars.astro';
 import Audience from '../components/sections/Audience.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
@@ -18,37 +18,41 @@ const { isMock } = getFeedMeta();
 
 const pillars = [
   {
+    icon: 'escudo' as const,
     title: 'Segurança jurídica e patrimonial',
     text: 'O que é técnico, construtivo e jurídico é traduzido para uma linguagem simples, para você decidir com clareza.',
   },
   {
+    icon: 'lupa' as const,
     title: 'Curadoria antes da visita',
     text: 'Curadoria dos imóveis sugeridos para visita, com foco no perfil de quem vai morar ou investir.',
   },
   {
+    icon: 'cadeado' as const,
     title: 'Discrição',
     text: 'Atendimento reservado para quem compra e para quem vende.',
   },
   {
+    icon: 'dialogo' as const,
     title: 'Ética e transparência',
     text: 'Clareza em toda a conversa, sem pressão e sem empurrar imóvel.',
   },
 ];
 
 const audience = [
-  'Famílias que buscam um upgrade de moradia na região Centro-Sul de BH ou em Nova Lima.',
-  'Casais em uma nova fase da vida, em busca de menos espaço ou de um condomínio fechado.',
-  'Investidores que pensam em patrimônio.',
-  'Proprietários que querem vender com discrição e segurança.',
+  { icon: 'casa' as const, text: 'Famílias que buscam um upgrade de moradia na região Centro-Sul de BH ou em Nova Lima.' },
+  { icon: 'predio' as const, text: 'Casais em uma nova fase da vida, em busca de menos espaço ou de um condomínio fechado.' },
+  { icon: 'grafico' as const, text: 'Investidores que pensam em patrimônio.' },
+  { icon: 'chave' as const, text: 'Proprietários que querem vender com discrição e segurança.' },
 ];
 ---
 
 <BaseLayout
   title="Flávio Braga, corretor de imóveis em BH e Nova Lima"
   description="Consultoria imobiliária com critério, discrição e segurança jurídica. Imóveis de médio e alto padrão em BH Centro-Sul e Nova Lima, com atendimento reservado."
-  jsonLd={featured.length ? [itemListJsonLd(featured, root, 'Seleção do Flávio')] : []}
+  jsonLd={featured.length ? [itemListJsonLd(featured, root, 'Imóveis disponíveis')] : []}
 >
-  <HeroTypography
+  <HeroRotator
     eyebrow={site.eyebrow}
     title={site.tagline}
     subtitle="Curadoria de imóveis de médio e alto padrão para você não perder tempo com visitas fora do seu perfil. Atendimento reservado e atenção ao aspecto jurídico."

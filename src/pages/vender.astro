@@ -6,6 +6,7 @@ import FAQ from '../components/sections/FAQ.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import { whatsappUrl, whatsappMessages } from '../lib/whatsapp';
 import { faqJsonLd } from '../lib/seo';
+import flavio from '../assets/looks/flavio-l3.png';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Vender".
 const steps = [
@@ -46,6 +47,7 @@ const faq = [
     compact
     eyebrow="Para proprietários"
     title="Vender com discrição e segurança."
+    foto={{ src: flavio, alt: 'Flávio Braga em uma varanda ao entardecer' }}
     subtitle="Para quem quer vender o imóvel com reserva, transparência e atenção ao aspecto jurídico, sem exposição desnecessária."
   />
   <Steps title="Como é conduzida a venda" items={steps} />

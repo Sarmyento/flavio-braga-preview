@@ -14,8 +14,10 @@ const { listings, mock = false, filterable = false } = Astro.props;
 
 <ul class="grid" data-grid>
   {
-    listings.map((listing) => (
+    listings.map((listing, i) => (
       <li
+        class={filterable ? undefined : 'reveal'}
+        style={filterable ? undefined : `--i:${i % 3}`}
         data-item={filterable ? '' : undefined}
         data-cidade={filterable ? listing.city : undefined}
         data-bairro={filterable ? listing.neighborhood : undefined}
