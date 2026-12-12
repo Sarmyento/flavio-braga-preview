@@ -8,7 +8,7 @@ import { whatsappUrl } from '../lib/whatsapp';
 import RetratoFlavio from '../components/sections/RetratoFlavio.astro';
 import flavio from '../assets/looks/flavio-l1.png';
 
-// Textos: projetos/flavio-braga-site/copy.md, secao "Sobre". Sem historico, numeros ou premios (briefing nao traz).
+// Textos: projetos/flavio-braga-site/copy.md, secao "Sobre" (revisao de 12/12/2026, com a trajetoria enviada pelo Flavio).
 const regiao = [
   'Belo Horizonte, na região Centro-Sul.',
   'Nova Lima.',
@@ -18,7 +18,7 @@ const regiao = [
 
 <BaseLayout
   title={`Sobre Flávio Braga, corretor ${site.creci}`}
-  description="Flávio Braga, corretor de imóveis em BH Centro-Sul e Nova Lima, com foco em médio e alto padrão. Confiança, conhecimento, assertividade e discrição."
+  description="Flávio Braga, corretor de imóveis em BH Centro-Sul e Nova Lima. Depois de 32 anos no ensino, une comunicação e olhar para arquitetura ao médio e alto padrão."
   crumbs={[{ name: 'Sobre', path: '/sobre' }]}
 >
   <HeroTypography compact eyebrow={`Corretor de imóveis · ${site.creci}`} title="Flávio Braga" />
@@ -27,11 +27,22 @@ const regiao = [
     <div class="container about">
       <div class="about__text reveal">
         <p>
-          Flávio atua na região Centro-Sul de Belo Horizonte e em Nova Lima, com foco em imóveis de médio e alto padrão.
+          Flávio Braga chegou ao mercado imobiliário depois de 32 anos dedicados ao ensino, 25 deles em Poços de
+          Caldas, no ensino médio e no universitário, na PUC Minas. Há pouco mais de um ano, iniciou um novo capítulo
+          como consultor imobiliário em Belo Horizonte.
         </p>
         <p>
-          O trabalho parte de três palavras: confiança, conhecimento e assertividade. Flávio explica com clareza o que
-          é jurídico e construtivo, e escuta antes de sugerir.
+          Hoje une a experiência em comunicação ao interesse por imóveis, arquitetura, arte e decoração. Explica com
+          clareza o que é jurídico e construtivo, e escuta antes de sugerir.
+        </p>
+        <p>
+          Atua na região Centro-Sul de Belo Horizonte e em Nova Lima, com foco em imóveis residenciais de médio e alto
+          padrão. O compromisso vai além de intermediar o negócio: compreender os objetivos de cada cliente e orientar
+          com segurança, discrição e atenção aos detalhes.
+        </p>
+        <p>
+          Fora do trabalho, gosta de viajar, pedalar e apreciar antiguidades e obras de arte, interesses que também
+          enriquecem o olhar sobre cada imóvel.
         </p>
       </div>
       <RetratoFlavio src={flavio} alt="Flávio Braga, de blazer azul marinho e camisa branca" />

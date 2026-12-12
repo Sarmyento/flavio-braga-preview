@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTypography from '../components/sections/HeroTypography.astro';
 import Steps from '../components/sections/Steps.astro';
 import FAQ from '../components/sections/FAQ.astro';
+import Audience from '../components/sections/Audience.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import { whatsappUrl, whatsappMessages } from '../lib/whatsapp';
 import { faqJsonLd } from '../lib/seo';
@@ -15,19 +16,33 @@ const steps = [
     text: 'Você conta sobre o imóvel e o que espera da venda, com atendimento reservado.',
   },
   {
-    title: 'Atenção ao aspecto jurídico',
-    text: 'A segurança jurídica e patrimonial é um dos pilares do atendimento.',
+    title: 'Apresentação a quem tem perfil',
+    text: 'O imóvel é apresentado a clientes qualificados, em visitas individuais e preparadas com antecedência.',
   },
   {
     title: 'Negociação transparente',
-    text: 'Conduzida com ética e clareza, do início ao fim e sem pressão.',
+    text: 'Conduzida com ética, clareza e atenção ao aspecto jurídico, no tempo de cada parte e sem pressão.',
   },
+];
+
+// Praticas descritas pelo Flavio nas respostas de 12/12/2026 (briefing/respostas-flavio-2026-12-12.md).
+const discricao = [
+  'Sigilo sobre clientes, proprietários e negociações, inclusive as já concluídas.',
+  'Visitas individuais, nunca em grupo. Flávio chega antes para conferir iluminação, climatização e segurança.',
+  'Imagens que valorizam arquitetura, texturas e a vista, sem revelar a localização exata.',
+  'Os imóveis mais reservados podem ficar fora dos portais e ser apresentados só a clientes qualificados e a parceiros selecionados.',
+  'Plantas, memorial descritivo e fotos em alta resolução seguem em material privado, só depois da qualificação do interessado.',
 ];
 
 const faq = [
   {
     question: 'Como começa a conversa?',
     answer: 'Pelo WhatsApp. Você conta sobre o imóvel e o que espera, e a conversa segue por lá.',
+  },
+  {
+    question: 'O imóvel precisa aparecer nos portais?',
+    answer:
+      'Não necessariamente. A forma de divulgação é combinada com o proprietário, e os imóveis mais reservados podem ficar fora dos portais públicos.',
   },
   {
     question: 'Há promessa de prazo ou de valor de venda?',
@@ -51,6 +66,7 @@ const faq = [
     subtitle="Para quem quer vender o imóvel com reserva, transparência e atenção ao aspecto jurídico, sem exposição desnecessária."
   />
   <Steps title="Como é conduzida a venda" items={steps} />
+  <Audience title="Como a discrição funciona na prática" items={discricao} />
   <FAQ title="Antes de conversar" items={faq} />
   <CtaBand
     title="Conte sobre o imóvel com reserva."
