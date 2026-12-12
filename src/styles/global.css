@@ -16,6 +16,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Trava de seguranca contra rolagem lateral. clip (e nao hidden) preserva o cabecalho fixo. */
+html,
+body {
+  overflow-x: clip;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -170,8 +176,16 @@ p {
   transition:
     background var(--motion-fast) var(--ease),
     border-color var(--motion-fast) var(--ease),
-    color var(--motion-fast) var(--ease),
-    transform var(--motion-fast) var(--ease);
+    color var(--motion-fast) var(--ease);
+}
+
+/* Em tela estreita o rotulo longo do WhatsApp precisa caber em uma linha. */
+@media (max-width: 479px) {
+  .btn {
+    padding-inline: 0.875rem;
+    text-align: center;
+    text-wrap: balance;
+  }
 }
 
 .btn-primary {
@@ -264,10 +278,6 @@ main:focus {
   .linhas {
     background-size: 220px auto;
   }
-}
-
-.btn:hover {
-  transform: translateY(-1px);
 }
 
 /* Na faixa de publico a lista ocupa a largura toda: o desenho fica no canto do titulo, sem cruzar texto. */
