@@ -15,7 +15,7 @@ const { title, items, dark = false } = Astro.props;
 
 <section class:list={['section', { 'on-dark': dark }]}>
   <div class="container">
-    {title && <h2 class="steps__title">{title}</h2>}
+    {title && <h2 class="steps__title mascara"><span>{title}</span></h2>}
     <ol class="steps">
       {
         items.map((item, i) => (

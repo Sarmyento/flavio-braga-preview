@@ -80,8 +80,8 @@ const ficha = [
 
       <div class="detail__grid">
         <div>
-          <ListingGallery images={listing.images} alt={`${listing.title}, ${listingLocation(listing)}`} />
-          <div class="detail__text">
+          <ListingGallery slug={listing.slug} images={listing.images} alt={`${listing.title}, ${listingLocation(listing)}`} />
+          <div class="detail__text reveal">
             {paragraphs.map((p) => <p>{p}</p>)}
           </div>
         </div>
@@ -123,7 +123,7 @@ const ficha = [
     related.length > 0 && (
       <section class="section related">
         <div class="container">
-          <h2>Veja também</h2>
+          <h2 class="mascara"><span>Veja também</span></h2>
           <ListingsGrid listings={related} mock={isMock} />
         </div>
       </section>
@@ -180,6 +180,11 @@ const ficha = [
     display: grid;
     gap: var(--space-6);
     align-items: start;
+  }
+
+  /* Sem isto a faixa de miniaturas alarga a coluna alem da tela (item de grade tem min-width: auto) */
+  .detail__grid > * {
+    min-width: 0;
   }
 
   .detail__text {

@@ -15,7 +15,7 @@ const { title, items } = Astro.props;
 <section class="section faq">
   <div class="container faq__inner reveal">
     <span class="filete" aria-hidden="true"></span>
-    <h2>{title}</h2>
+    <h2 class="mascara"><span>{title}</span></h2>
     <div class="faq__list">
       {
         items.map((item) => (

@@ -1,6 +1,6 @@
 ---
 import type { Listing } from '../../lib/listings';
-import { cardImage, listingFacts, listingHref, listingLocation } from '../../lib/listings';
+import { cardImage, fotoTransitionName, listingFacts, listingHref, listingLocation } from '../../lib/listings';
 import { withBase } from '../../lib/url';
 import Icon from '../global/Icon.astro';
 import type { IconName } from '../global/Icon.astro';
@@ -34,6 +34,7 @@ const sizes = '(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw';
               loading="lazy"
               decoding="async"
               fetchpriority="low"
+              style={`view-transition-name: ${fotoTransitionName(listing.slug)}`}
             />
           </picture>
         ) : (

@@ -16,6 +16,46 @@ html.js .reveal.is-visible {
   transform: none;
 }
 
+/* Titulos de secao: o texto sobe de dentro de uma "janela" (mascara). O respiro vertical evita cortar
+   acentos e cedilha. So CSS; o observador do RevealInit coloca .is-visible. */
+.mascara {
+  overflow: hidden;
+  padding-block: 0.14em 0.24em;
+  margin-block: -0.14em -0.24em;
+}
+
+.mascara > span {
+  display: block;
+}
+
+html.js .mascara > span {
+  transform: translateY(115%);
+  transition: transform 0.85s var(--ease);
+}
+
+html.js .mascara.is-visible > span {
+  transform: none;
+}
+
+html.js .mascara.reveal--now > span {
+  transition: none;
+}
+
+/* Filete dourado se desenha da esquerda para a direita */
+html.js .filete {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease) 0.1s;
+}
+
+html.js .filete.is-visible {
+  transform: none;
+}
+
+html.js .filete.reveal--now {
+  transition: none;
+}
+
 /* O que ja estava na primeira tela ao carregar aparece direto, sem animar (protege o LCP) */
 html.js .reveal.reveal--now {
   transition: none;
@@ -33,11 +73,32 @@ html.js .reveal.reveal--now {
     animation-duration: var(--motion-base);
     animation-timing-function: var(--ease);
   }
+
+  /* Cabecalho e botao do WhatsApp ficam parados durante a troca de pagina */
+  .header {
+    view-transition-name: cabecalho;
+  }
+
+  .wa-float {
+    view-transition-name: whatsapp;
+  }
+
+  /* A foto do imovel (card e detalhe, mesmo nome) cresce de uma pagina para a outra */
+  ::view-transition-group(*) {
+    animation-duration: 0.5s;
+    animation-timing-function: var(--ease);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js .mascara > span,
+  html.js .filete {
     transform: none;
     transition: none;
   }

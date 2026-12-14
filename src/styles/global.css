@@ -173,10 +173,52 @@ p {
   line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
+  /* Preenchimento que corre da esquerda para a direita no hover e no foco (cor em --fill) */
+  --fill: transparent;
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
   transition:
-    background var(--motion-fast) var(--ease),
+    background-size 0.4s var(--ease),
     border-color var(--motion-fast) var(--ease),
-    color var(--motion-fast) var(--ease);
+    color var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Seta nos botoes de acao principal, so onde ha espaco; desliza no hover */
+@media (min-width: 640px) {
+  .btn-primary::after,
+  .btn-gold::after {
+    content: '';
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin-left: 0.15em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.3s var(--ease);
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background-size: 100% 100%;
+  }
+
+  .btn-primary:hover::after,
+  .btn-gold:hover::after {
+    transform: translateX(4px);
+  }
+}
+
+.btn:focus-visible {
+  background-size: 100% 100%;
 }
 
 /* Em tela estreita o rotulo longo do WhatsApp precisa caber em uma linha. */
@@ -189,42 +231,30 @@ p {
 }
 
 .btn-primary {
-  background: var(--marinho);
+  background-color: var(--marinho);
   color: var(--linho);
-}
-
-.btn-primary:hover {
-  background: var(--ardosia);
+  --fill: var(--ardosia);
 }
 
 .btn-secondary {
-  background: transparent;
+  background-color: transparent;
   color: var(--marinho);
   border-color: var(--marinho);
-}
-
-.btn-secondary:hover {
-  background: var(--nevoa);
+  --fill: var(--nevoa);
 }
 
 /* Botao vazado sobre Marinho */
 .on-dark .btn-secondary {
   color: var(--linho);
   border-color: var(--hortensia-claro);
-}
-
-.on-dark .btn-secondary:hover {
-  background: var(--ardosia);
+  --fill: var(--ardosia);
 }
 
 /* Botao sobre Marinho: Dourado com texto Marinho */
 .btn-gold {
-  background: var(--dourado);
+  background-color: var(--dourado);
   color: var(--marinho);
-}
-
-.btn-gold:hover {
-  background: var(--linho);
+  --fill: var(--linho);
 }
 
 .sr-only {

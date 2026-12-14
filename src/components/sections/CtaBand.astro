@@ -15,7 +15,7 @@ const { title, text, label, href, external = true } = Astro.props;
 <section class="cta on-dark section linhas">
   <div class="container cta__inner reveal">
     <span class="filete" aria-hidden="true"></span>
-    <h2>{title}</h2>
+    <h2 class="mascara"><span>{title}</span></h2>
     {text && <p class="cta__text">{text}</p>}
     <a
       class="btn btn-gold"

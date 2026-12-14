@@ -3,7 +3,7 @@
   // primeira tela apareca na hora, sem animacao e sem atrasar o LCP. Reduced motion e navegador sem
   // IntersectionObserver mostram tudo sem animacao.
   (function () {
-    var items = document.querySelectorAll('.reveal');
+    var items = document.querySelectorAll('.reveal, .mascara, .filete');
     if (!items.length) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !('IntersectionObserver' in window)) {

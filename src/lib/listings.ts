@@ -168,6 +168,11 @@ export function getFilterOptions(items: Listing[]) {
   };
 }
 
+/** Nome da foto na transicao entre paginas (card e detalhe usam o mesmo). Identificador CSS valido. */
+export function fotoTransitionName(slug: string): string {
+  return `foto-${slug.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+}
+
 export function listingHref(listing: Listing): string {
   return withBase(`/imoveis/${listing.slug}`);
 }

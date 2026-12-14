@@ -13,7 +13,7 @@ const { title, items } = Astro.props;
 <section class="section audience linhas">
   <div class="container">
     <span class="filete" aria-hidden="true"></span>
-    <h2>{title}</h2>
+    <h2 class="mascara"><span>{title}</span></h2>
     <ul class="audience__list">
       {
         items.map((item, i) => (
