@@ -1,6 +1,6 @@
 ---
 /**
- * Look aprovado do Flávio (gerado por IA): sempre com a legenda abaixo, nunca sobre a foto.
+ * Foto do ensaio do Flávio (fotografia real, recortada em 4:5).
  * data-sem-botao esconde o botao flutuante do WhatsApp enquanto ele cobriria a imagem.
  */
 import { Picture } from 'astro:assets';
@@ -20,12 +20,11 @@ const { src, alt } = Astro.props;
     alt={alt}
     formats={['avif']}
     fallbackFormat="webp"
-    quality={62}
-    widths={[360, 560, 896]}
+    quality={50}
+    widths={[360, 560, 750, 896]}
     sizes="(min-width: 900px) 380px, 90vw"
     loading="eager"
   />
-  <figcaption>Imagem criada com apoio de inteligência artificial a partir de fotos do Flávio Braga.</figcaption>
 </figure>
 
 <style>
@@ -38,16 +37,5 @@ const { src, alt } = Astro.props;
   .retrato :global(img) {
     width: 100%;
     height: auto;
-  }
-
-  .retrato figcaption {
-    margin-top: var(--space-1);
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--ardosia);
-  }
-
-  :global(.on-dark) .retrato figcaption {
-    color: var(--hortensia-claro);
   }
 </style>

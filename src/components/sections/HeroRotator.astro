@@ -8,7 +8,7 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { withBase } from '../../lib/url';
-import flavio from '../../assets/looks/flavio-l2.png';
+import flavio from '../../assets/flavio/hero.webp';
 import casaH from '../../assets/hero/imovel-horizontal.webp';
 import casaV from '../../assets/hero/imovel-vertical.webp';
 
@@ -31,16 +31,16 @@ const { eyebrow, title, subtitle, primary, secondary, note } = Astro.props;
 
 const noBreak = (text: string) => text.replace('Centro-Sul', '<span style="white-space:nowrap">Centro-Sul</span>');
 
-async function variantes(src: ImageMetadata, widths: number[]) {
+async function variantes(src: ImageMetadata, widths: number[], quality = 62) {
   const set = async (format: 'avif' | 'webp') =>
-    (await Promise.all(widths.map((width) => getImage({ src, width, format, quality: 62 }))))
+    (await Promise.all(widths.map((width) => getImage({ src, width, format, quality }))))
       .map((img, i) => `${img.src} ${widths[i]}w`)
       .join(', ');
   const base = await getImage({ src, width: widths[widths.length - 1], format: 'webp', quality: 70 });
   return { avif: await set('avif'), webp: await set('webp'), src: base.src };
 }
 
-const pessoa = await variantes(flavio, [480, 640, 896]);
+const pessoa = await variantes(flavio, [480, 640, 750, 896, 1220, 1600], 50);
 const casa = await variantes(casaH, [800, 1200, 1600]);
 const casaVert = await variantes(casaV, [480, 640, 900]);
 const celularEmPe = '(max-width: 639px)';
@@ -53,7 +53,7 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
       <picture>
         <source type="image/avif" srcset={pessoa.avif} sizes={sizesPessoa} />
         <source type="image/webp" srcset={pessoa.webp} sizes={sizesPessoa} />
-        <img src={pessoa.src} alt="Flávio Braga, corretor de imóveis" width="896" height="1152" fetchpriority="high" decoding="async" />
+        <img src={pessoa.src} alt="Flávio Braga em pé, de blazer escuro, com a mão sobre uma cadeira" width="1600" height="2400" fetchpriority="high" decoding="async" />
       </picture>
     </div>
     <div class="hr__slide hr__slide--imovel" data-slide>
@@ -92,7 +92,6 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
         <button type="button" class="hr__dot" data-go="1" aria-pressed="false"><span class="sr-only">Mostrar a foto do imóvel</span></button>
         <button type="button" class="hr__pause" data-pause>Pausar</button>
       </div>
-      <p class="hr__credit hr__credit--0">Imagem criada com apoio de inteligência artificial a partir de fotos do Flávio Braga.</p>
       <p class="hr__credit hr__credit--1">Imagem ilustrativa.</p>
     </div>
   </div>
@@ -197,8 +196,32 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
     object-fit: cover;
   }
 
+  /* A foto ja vem com fundo Marinho: so a base precisa se dissolver quando o texto fica embaixo */
   .hr__slide--pessoa img {
-    object-position: 50% 6%;
+    object-position: 50% 4%;
+    -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent);
+    mask-image: linear-gradient(180deg, #000 86%, transparent);
+  }
+
+  /* Celular e tablet em pe: figura inteira, com a cadeira saindo pela borda da tela */
+  @media (max-width: 899px) and (orientation: portrait) and (min-height: 701px) {
+    .hr__media {
+      height: min(51svh, 145vw);
+    }
+
+    .hr__slide--pessoa picture {
+      display: block;
+      height: 100%;
+      -webkit-mask-image: linear-gradient(270deg, transparent, #000 3%);
+      mask-image: linear-gradient(270deg, transparent, #000 3%);
+    }
+
+    .hr__slide--pessoa img {
+      object-fit: contain;
+      object-position: left bottom;
+      -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent);
+      mask-image: linear-gradient(180deg, #000 90%, transparent);
+    }
   }
 
   .hr__content {
@@ -296,13 +319,13 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
     line-height: 1.5;
   }
 
-  .hr__credit--1,
-  .hr[data-active='1'] .hr__credit--0 {
-    display: none;
+  /* A linha reserva o lugar nos dois slides para o conteudo de baixo nao pular na troca */
+  .hr__credit--1 {
+    visibility: hidden;
   }
 
   .hr[data-active='1'] .hr__credit--1 {
-    display: block;
+    visibility: visible;
   }
 
   /* Celular baixo em pe: foto menor para o botao principal caber na primeira tela. */
@@ -326,7 +349,7 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
   @media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
     .hr {
       --hr-h: clamp(560px, 100svh - 82px, 940px);
-      --foto: min(44vw, calc(var(--hr-h) * 0.78));
+      --foto: min(44vw, calc(var(--hr-h) * 0.667));
       position: relative;
       min-height: var(--hr-h);
       justify-content: center;
@@ -342,15 +365,26 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
     .hr__slide--pessoa picture {
       position: absolute;
       top: 0;
-      right: 0;
+      left: 0;
       bottom: 0;
       width: var(--foto);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
-      mask-image: linear-gradient(90deg, transparent, #000 14%);
     }
 
     .hr__slide--pessoa img {
-      object-position: 50% 12%;
+      /* contain: a figura em pe aparece inteira, sem corte nas laterais */
+      object-fit: contain;
+      object-position: left bottom;
+      /* Fundo da foto e Marinho; o esmaecido de 3% fica so em area vazia e esconde o arredondamento da compressao */
+      -webkit-mask-image: linear-gradient(270deg, transparent, #000 3%);
+      mask-image: linear-gradient(270deg, transparent, #000 3%);
+    }
+
+    /* A casa e ilustrativa: espelhada para o ceu livre ficar do lado do texto */
+    .hr__slide--imovel picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(-1);
     }
 
     /* No imovel o texto fica sobre a foto: veu Marinho a esquerda garante o contraste. */
@@ -358,7 +392,7 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgb(13 25 54 / 0.94) 0%, rgb(13 25 54 / 0.86) 46%, rgb(13 25 54 / 0.2) 80%);
+      background: linear-gradient(270deg, rgb(13 25 54 / 0.94) 0%, rgb(13 25 54 / 0.86) 46%, rgb(13 25 54 / 0.2) 80%);
     }
 
     .hr__content {
@@ -366,7 +400,8 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
       z-index: 2;
       box-sizing: border-box;
       width: calc(100% - var(--foto));
-      padding: 2rem 2rem 1.25rem max(3rem, calc((100vw - 1200px) / 2));
+      margin-left: var(--foto);
+      padding: 2rem max(3rem, calc((100vw - 1200px) / 2)) 1.25rem 2rem;
     }
 
     .hr .filete {

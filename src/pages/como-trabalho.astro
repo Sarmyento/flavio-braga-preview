@@ -5,7 +5,7 @@ import Steps from '../components/sections/Steps.astro';
 import Audience from '../components/sections/Audience.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import { whatsappUrl } from '../lib/whatsapp';
-import flavio from '../assets/looks/flavio-l3.png';
+import flavio from '../assets/flavio/metodo.webp';
 
 // Textos: projetos/flavio-braga-site/copy.md, secao "Como trabalho".
 const steps = [
@@ -31,7 +31,7 @@ const naoFaco = [
     compact
     eyebrow="Método"
     title="Primeiro a escuta. Depois a indicação."
-    foto={{ src: flavio, alt: 'Flávio Braga em uma varanda ao entardecer' }}
+    foto={{ src: flavio, alt: 'Flávio Braga, de paletó marrom, com a mão no queixo' }}
   />
   <Steps items={steps} />
   <Audience title="O que Flávio não faz" items={naoFaco} />
