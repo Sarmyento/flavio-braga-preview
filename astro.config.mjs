@@ -49,8 +49,8 @@ const config = {
     inlineStylesheets: 'always',
   },
   vite: {
-    css: {
-      devSourcemap: true,
+    dev: {
+      sourcemap: { js: true, css: true },
     },
   },
 };
