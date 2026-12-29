@@ -88,7 +88,8 @@ const allLd = [...baseLd, ...crumbLd, ...pageLd];
     <link rel="preload" as="font" type="font/woff2" href={cormorant500} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jakarta400} crossorigin />
 
-    <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
+    {/* "<" vira \u003c: um texto do feed com </script> não pode fechar o bloco e injetar HTML. */}
+    <script type="application/ld+json" set:html={JSON.stringify(allLd).replace(/</g, '\\u003c')} />
     <Tracking />
   </head>
   <body>
