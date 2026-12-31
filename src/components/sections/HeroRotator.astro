@@ -203,6 +203,18 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
     mask-image: linear-gradient(180deg, #000 86%, transparent);
   }
 
+  /* Casa ilustrativa: fica a esquerda na imagem horizontal, entao o corte em telas estreitas sai pela direita.
+     A versao vertical (celular em pe) ja vem com a casa no centro. */
+  .hr__slide--imovel img {
+    object-position: 0 50%;
+  }
+
+  @media (max-width: 639px) {
+    .hr__slide--imovel img {
+      object-position: 50% 50%;
+    }
+  }
+
   /* Celular e tablet em pe: figura inteira, com a cadeira saindo pela borda da tela */
   @media (max-width: 899px) and (orientation: portrait) and (min-height: 701px) {
     .hr__media {
@@ -379,14 +391,6 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
       mask-image: linear-gradient(270deg, transparent, #000 3%);
     }
 
-    /* A casa e ilustrativa: espelhada para o ceu livre ficar do lado do texto */
-    .hr__slide--imovel picture {
-      display: block;
-      width: 100%;
-      height: 100%;
-      transform: scaleX(-1);
-    }
-
     /* No imovel o texto fica sobre a foto: veu Marinho a esquerda garante o contraste. */
     .hr__slide--imovel::after {
       content: '';
@@ -488,6 +492,8 @@ const sizesPessoa = '(min-width: 900px) 44vw, 100vw';
     }
 
     .hr__slide--imovel.is-active img {
+      /* aproxima em direcao a casa, para ela nao sair do quadro */
+      transform-origin: 25% 55%;
       animation: hr-aproxima 8s linear both;
     }
   }
