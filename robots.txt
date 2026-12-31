@@ -1,0 +1,3 @@
+# PREVIEW: nao indexar. Producao exige PUBLIC_ENV=production.
+User-agent: *
+Disallow: /
